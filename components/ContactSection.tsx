@@ -1,5 +1,8 @@
 "use client";
 
+import { useRef, useLayoutEffect } from "react";
+import gsap from "gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ArrowRight } from "lucide-react";
 
 const SOCIAL = {
@@ -10,8 +13,35 @@ const SOCIAL = {
 };
 
 export default function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-contact-content]", {
+        opacity: 0,
+        y: 36,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 78%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
-    <section id="contact" className="relative w-full py-28 md:py-40 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a]">
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="relative w-full py-28 md:py-40 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a]"
+    >
       <div className="max-w-4xl mx-auto space-y-16">
         {/* Decorative Divider */}
         <div className="divider-line">
@@ -21,7 +51,7 @@ export default function ContactSection() {
         </div>
 
         {/* Content */}
-        <div className="text-center space-y-8">
+        <div data-contact-content className="text-center space-y-8">
           <div className="w-12 h-12 rounded-2xl bg-[#0a0a0a] mx-auto flex items-center justify-center p-2.5 shadow-sm">
             <img src="/gar-logo.png" alt="Gar AI Labs" className="w-full h-full object-contain filter invert" />
           </div>

@@ -1,12 +1,59 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import gsap from "gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ChevronDown, Check, RefreshCw } from "lucide-react";
 
-function AnimatedNumber({ value, suffix = "" }: { value: string; suffix?: string }) {
+function AnimatedNumber({
+  target,
+  suffix = "",
+  decimals = 1,
+}: {
+  target: number;
+  suffix?: string;
+  decimals?: number;
+}) {
+  const [displayValue, setDisplayValue] = useState("0");
+  const elRef = useRef<HTMLSpanElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplayValue(target.toFixed(decimals));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          const state = { value: 0 };
+          gsap.to(state, {
+            value: target,
+            duration: 1.4,
+            ease: "power2.out",
+            onUpdate: () => {
+              setDisplayValue(state.value.toFixed(decimals));
+            },
+          });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (elRef.current) observer.observe(elRef.current);
+    return () => observer.disconnect();
+  }, [target, decimals, reducedMotion]);
+
   return (
-    <span className="tabular-nums font-bold tracking-tight" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}>
-      {value}{suffix}
+    <span
+      ref={elRef}
+      className="tabular-nums font-bold tracking-tight"
+      style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}
+    >
+      {displayValue}
+      {suffix}
     </span>
   );
 }
@@ -35,9 +82,9 @@ export default function TelemetryDashboard() {
   };
 
   const metrics = [
-    { value: "92.4", suffix: "%", label: "Signal Precision", detail: "Conformal Gate Active", trend: "+4.2% (M4)" },
-    { value: "14.2", suffix: "ms", label: "Inference Speed", detail: "ROCm Memory Pinning", trend: "-2.1ms" },
-    { value: "27", suffix: "%", label: "Coverage Band", detail: "Selective Gating", trend: "Target: 27-45%" },
+    { target: 92.4, decimals: 1, suffix: "%", label: "Signal Precision", detail: "Conformal Gate Active", trend: "+4.2% (M4)" },
+    { target: 14.2, decimals: 1, suffix: "ms", label: "Inference Speed", detail: "ROCm Memory Pinning", trend: "-2.1ms" },
+    { target: 27.0, decimals: 0, suffix: "%", label: "Coverage Band", detail: "Selective Gating", trend: "Target: 27-45%" },
   ];
 
   return (
@@ -54,7 +101,7 @@ export default function TelemetryDashboard() {
             Real-Time Telemetry
           </span>
           <h2
-            className="text-[#0a0a0a] font-normal leading-[1.1] tracking-tight"
+            className="text-[#0a0a0a] font-normal leading-[1.1]"
             style={{ fontSize: "clamp(1.75rem, 4vw, 3rem)" }}
           >
             Live Model Telemetry{" "}
@@ -74,7 +121,7 @@ export default function TelemetryDashboard() {
               }`}
               style={{ transitionDelay: `${i * 150}ms` }}
             >
-              <AnimatedNumber value={m.value} suffix={m.suffix} />
+              <AnimatedNumber target={m.target} decimals={m.decimals} suffix={m.suffix} />
               <div className="text-xs font-semibold text-[#0a0a0a] uppercase tracking-wider">
                 {m.label}
               </div>
@@ -95,7 +142,7 @@ export default function TelemetryDashboard() {
           <span className="dot" />
         </div>
 
-        {/* Parameter Controls -- inline, not card-in-card */}
+        {/* Parameter Controls -- inline */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl">
           <div className="space-y-1.5">
             <label className="block text-[10px] font-mono font-semibold text-[#62605b] uppercase tracking-[0.15em]">

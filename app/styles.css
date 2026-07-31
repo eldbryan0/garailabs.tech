@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,8 +7,15 @@
 /* =========================================================
    Gar AI Labs -- design system
    Brand: ONYX-INK (#0a0a0a) + VANILLA / PAPER (#efede3)
-   Fonts: Geist (body), Instrument Serif (editorial display)
+   Fonts: Kanit, Geist (body), Instrument Serif (editorial display)
    ========================================================= */
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 
 :root {
   --onyx-ink: #0a0a0a;

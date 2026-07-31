@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
+import gsap from "gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   ChevronDown,
   ChevronRight,
@@ -75,6 +77,42 @@ export default function BoomerangPanel() {
   const [targetYear, setTargetYear] = useState("100");
   const [saved, setSaved] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-boomerang-head]", {
+        opacity: 0,
+        y: 36,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      gsap.from("[data-boomerang-tray]", {
+        opacity: 0,
+        scale: 0.96,
+        y: 40,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "[data-boomerang-tray]",
+          start: "top 85%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   const handleSave = () => {
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
@@ -82,13 +120,15 @@ export default function BoomerangPanel() {
 
   return (
     <section
+      ref={sectionRef}
       id="convix-section"
+      data-boomerang
       className="relative w-full pt-20 pb-28 md:pt-12 md:pb-36 px-4 sm:px-6 overflow-hidden bg-[#efede3] text-[#0a0a0a] rounded-t-[28px] -mt-7 z-10 grain-overlay"
     >
       {/* Foreground Content */}
       <div className="relative z-10 max-w-5xl mx-auto space-y-14">
         {/* Header Section */}
-        <div className="flex flex-col items-center text-center space-y-5 max-w-3xl mx-auto px-4 pt-8">
+        <div data-boomerang-head className="flex flex-col items-center text-center space-y-5 max-w-3xl mx-auto px-4 pt-8">
           <span className="inline-flex items-center gap-2.5 liquid-glass rounded-full px-4 py-1.5 text-[11px] font-mono font-semibold text-[#0a0a0a] tracking-[0.12em] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0a0a0a]" />
             Gar AI Labs Software
@@ -120,7 +160,7 @@ export default function BoomerangPanel() {
         </div>
 
         {/* Dashboard Preview Tray */}
-        <div className="liquid-glass rounded-3xl p-4 sm:p-6 max-w-4xl mx-auto">
+        <div data-boomerang-tray className="liquid-glass rounded-3xl p-4 sm:p-6 max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             {/* Card 1 -- Clicks & Precision Gauge */}

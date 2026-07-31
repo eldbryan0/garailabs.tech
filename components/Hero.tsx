@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import React from "react";
+import { motion } from "framer-motion";
+import Magnet from "@/components/motion/Magnet";
 
 const BRAND = {
   onyxInk: "#0a0a0a",
@@ -11,23 +12,6 @@ const BRAND = {
 };
 
 export default function Hero() {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  // entrance animation
-  useEffect(() => {
-    const content = heroRef.current?.querySelector(".hero-content") ?? undefined;
-    const ctx = gsap.context(() => {
-      if (content) {
-        gsap.fromTo(
-          content,
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1.4, ease: "power3.out", delay: 0.2 }
-        );
-      }
-    }, heroRef);
-    return () => ctx.revert();
-  }, []);
-
   const wordStyle: React.CSSProperties = {
     fontSize: "min(clamp(2.4rem, 10vw, 7rem), 15vh)",
     fontWeight: 800,
@@ -36,10 +20,16 @@ export default function Hero() {
     letterSpacing: "-0.02em",
   };
 
+  const navItems = [
+    { first: "Ho", accent: "m", last: "e", href: "/#work" },
+    { first: "Wo", accent: "r", last: "k", href: "/#work" },
+    { first: "La", accent: "b", last: "b", href: "/#lab" },
+  ];
+
   return (
     <section
-      ref={heroRef}
-      className="hero-section"
+      id="hero"
+      className="hero-section ai-grid"
       style={{
         position: "relative",
         minHeight: "100dvh",
@@ -97,13 +87,18 @@ export default function Hero() {
           justifyContent: "center",
         }}
       >
-        <div style={{ marginBottom: "min(3vh, 2rem)", animation: "floatY 7s ease-in-out infinite" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          style={{ marginBottom: "min(3vh, 2rem)", animation: "floatY 7s ease-in-out infinite" }}
+        >
           <img
             src="/gar-logo.png"
             alt="Gar AI Labs"
             style={{ width: "min(7rem, 14vw)", height: "auto", margin: "0 auto" }}
           />
-        </div>
+        </motion.div>
 
         <nav
           className="hero-group"
@@ -115,18 +110,31 @@ export default function Hero() {
             marginBottom: "min(3vh, 2rem)",
           }}
         >
-          <a href="/#work" className="hero-word" style={wordStyle}>
-            Ho<span className="accent">m</span>e
-          </a>
-          <a href="/#work" className="hero-word" style={wordStyle}>
-            Wo<span className="accent">r</span>k
-          </a>
-          <a href="/#lab" className="hero-word" style={wordStyle}>
-            La<span className="accent">b</span>
-          </a>
+          {navItems.map((item, idx) => (
+            <div key={item.first + item.last} className="overflow-hidden">
+              <motion.div
+                initial={{ y: "110%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.15 + idx * 0.1,
+                  ease: [0.25, 0.1, 0.25, 1],
+                }}
+              >
+                <a href={item.href} className="hero-word block" style={wordStyle}>
+                  {item.first}
+                  <span className="accent">{item.accent}</span>
+                  {item.last}
+                </a>
+              </motion.div>
+            </div>
+          ))}
         </nav>
 
-        <p
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
           className="tagline"
           style={{
             fontSize: "min(1.1rem, 2.4vh)",
@@ -137,11 +145,23 @@ export default function Hero() {
           }}
         >
           Building Intelligence -- student-built, research-driven.
-        </p>
+        </motion.p>
 
-        <a href="#contact" className="ulink" style={{ fontWeight: 600, color: BRAND.onyxInk, fontSize: "min(1.05rem, 2.4vh)" }}>
-          Contact us &rarr;
-        </a>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          <Magnet padding={50} strength={2}>
+            <a
+              href="#contact"
+              className="ulink"
+              style={{ fontWeight: 600, color: BRAND.onyxInk, fontSize: "min(1.05rem, 2.4vh)" }}
+            >
+              Contact us &rarr;
+            </a>
+          </Magnet>
+        </motion.div>
       </div>
     </section>
   );

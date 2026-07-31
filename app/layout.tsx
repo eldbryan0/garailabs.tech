@@ -1,5 +1,7 @@
 import "./styles.css";
+import "./motion.css";
 import { Geist } from "next/font/google";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 const sans = Geist({
   subsets: ["latin"],
@@ -62,7 +64,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
