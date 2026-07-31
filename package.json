@@ -12,7 +12,9 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "gsap": "3.12.5",
-    "next": "^15.5.22",
+    "hls.js": "^1.6.16",
+    "lucide-react": "^1.28.0",
+    "next": "^16.2.12",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "three": "^0.166.1"

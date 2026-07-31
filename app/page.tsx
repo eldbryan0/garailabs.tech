@@ -1,230 +1,145 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import BoomerangPanel from "@/components/BoomerangPanel";
+import WandorSection from "@/components/WandorSection";
+import CapabilityExplorer from "@/components/CapabilityExplorer";
+import ProjectCarousel from "@/components/ProjectCarousel";
+import TelemetryDashboard from "@/components/TelemetryDashboard";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
-const BRAND = {
-  primary: "#00331d",
-  gold: "#e09a14",
-  cream: "#f4f1ea",
-  ink: "#141413",
+export const metadata = {
+  title: "Gar AI Labs -- Building Intelligence",
+  description:
+    "Gar AI Labs builds research-driven, production-grade AI: from original models to shipped products that solve real problems in our community.",
+  metadataBase: new URL("https://www.garailabs.tech"),
+  openGraph: {
+    title: "Gar AI Labs -- Building Intelligence",
+    description:
+      "Research-driven AI lab. Original models, shipped products, applied intelligence.",
+    url: "https://www.garailabs.tech",
+    siteName: "Gar AI Labs",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Gar AI Labs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gar AI Labs -- Building Intelligence",
+    description:
+      "Research-driven AI lab. Original models, shipped products, applied intelligence.",
+    images: ["/og-image.png"],
+  },
+  icons: {
+    icon: "/gar-logo.png",
+    apple: "/gar-logo.png",
+  },
 };
 
-const projects = [
-  {
-    title: "GAIA",
-    description:
-      "Evidence-gated machine learning organism for market microstructure.",
-    slug: "gaia",
-  },
-  {
-    title: "AgriVil",
-    description: "Fresh from Ghana's farms to your door — a student marketplace.",
-    slug: "agrivil",
-  },
-  {
-    title: "KNUST Bazaar",
-    description: "Campus marketplace connecting students for local trading.",
-    slug: "knust-bazaar",
-  },
-];
+const SOCIAL = {
+  linkedin: "https://www.linkedin.com/in/dbryan-tech",
+  github: "https://github.com/dbryan-tech",
+  x: "https://x.com/dbryan_tech",
+};
 
-const capabilities = [
-  { title: "Research", body: "Original models and methods, published openly." },
-  { title: "Products", body: "Tools that ship — built, tested, and maintained." },
-  { title: "Applied AI", body: "Solving real problems in our own community." },
-];
-
-function LinkedInIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z" />
-    </svg>
-  );
-}
-function XIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z" />
-    </svg>
-  );
-}
-function GitHubIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z" />
-    </svg>
-  );
-}
+export { SOCIAL };
 
 export default function Home() {
   return (
-    <main style={{ position: "relative", overflowX: "hidden" }}>
-      {/* ---- background blobs (sit behind everything) ---- */}
-      <div
-        style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden" }}
-        aria-hidden
-      >
-        <div className="blob blob-indigo" />
-        <div className="blob blob-gold" />
-        <div className="blob blob-green" />
-      </div>
-
-      {/* ---- top bar ---- */}
-      <header className="topbar">
-        <a href="#contact" className="ulink" style={smallLink}>
-          Close
-        </a>
-        <a
-          href="/"
-          style={{
-            position: "absolute",
-            left: "50%",
-            transform: "translateX(-50%)",
-            fontFamily: "var(--font-serif), serif",
-            fontSize: "1.5rem",
-            fontStyle: "italic",
-            letterSpacing: "0.01em",
-            color: BRAND.ink,
-          }}
-        >
-          garailabs
-        </a>
-        <a href="#contact" className="ulink" style={{ ...smallLink, display: "inline-flex", gap: "0.35rem", alignItems: "center" }}>
-          Let&apos;s chat →
-        </a>
-      </header>
-
-      {/* ---- HERO (video bg) ---- */}
+    <main className="min-h-screen bg-[#efede3] text-[#0a0a0a] selection:bg-[#0a0a0a] selection:text-[#efede3]">
+      <Navbar />
       <Hero />
+      <BoomerangPanel />
+      <WandorSection />
+      <CapabilityExplorer />
+      <ProjectCarousel />
+      <TelemetryDashboard />
 
-      {/* ---- MANIFESTO ---- */}
-      <section className="band">
-        <div style={container}>
-          <p className="manifesto">
-            We build intelligence the way it should be built — careful, open, and
-            useful. Not demos. Systems that think, learn, and earn their place in the
-            world.
-          </p>
-        </div>
-      </section>
+      {/* Founder Story -- ONYX-INK contrast section */}
+      <section id="lab" className="relative py-28 md:py-40 px-5 sm:px-8 bg-[#0a0a0a] text-[#efede3] overflow-hidden">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+            {/* Left: Profile Mark */}
+            <div className="flex-shrink-0 flex flex-col items-center gap-4">
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#efede3]/8 flex items-center justify-center ring-1 ring-[#efede3]/10 ring-offset-4 ring-offset-[#0a0a0a]">
+                <img
+                  src="/gar-logo.png"
+                  alt="Gar AI Labs Logo"
+                  className="w-14 md:w-16 filter invert opacity-70"
+                />
+              </div>
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#efede3]/30">
+                The Lab
+              </span>
+            </div>
 
-      {/* ---- WORK ---- */}
-      <section id="work" className="band">
-        <div style={container}>
-          <h2 className="section-title">Selected work</h2>
-          <div className="grid-3">
-            {projects.map((p, i) => (
-              <div key={p.slug} className="proj-card" style={{ animationDelay: `${i * 0.1 + 0.1}s` }}>
-                <h3 className="proj-title">{p.title}</h3>
-                <p className="proj-desc">{p.description}</p>
-                <a href={`/${p.slug}`} className="proj-arrow" style={{ color: BRAND.primary, fontWeight: 600, display: "inline-flex", gap: "0.4rem", alignItems: "center" }}>
-                  Explore →
+            {/* Right: Editorial Text */}
+            <div className="space-y-6 text-center md:text-left">
+              <h2
+                className="font-serif text-[#efede3] leading-[1.15] tracking-tight"
+                style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}
+              >
+                Founder Story
+              </h2>
+              <p className="text-base sm:text-lg text-[#efede3]/60 leading-relaxed max-w-xl">
+                As a student builder passionate about meaningful technology, I develop
+                projects that solve real problems in my community -- from market analysis
+                tools to campus trading platforms. Each is built with curiosity, rigor,
+                and a commitment to open research.
+              </p>
+
+              {/* Social Logo Buttons Row */}
+              <div className="flex items-center justify-center md:justify-start gap-3 pt-2">
+                <a
+                  href={SOCIAL.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="w-10 h-10 rounded-full bg-[#efede3]/8 hover:bg-[#efede3] text-[#efede3] hover:text-[#0a0a0a] flex items-center justify-center transition-all duration-300 border border-[#efede3]/10 hover:border-transparent hover:scale-105"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </a>
+                <a
+                  href={SOCIAL.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="w-10 h-10 rounded-full bg-[#efede3]/8 hover:bg-[#efede3] text-[#efede3] hover:text-[#0a0a0a] flex items-center justify-center transition-all duration-300 border border-[#efede3]/10 hover:border-transparent hover:scale-105"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a
+                  href={SOCIAL.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X / Twitter"
+                  title="X / Twitter"
+                  className="w-10 h-10 rounded-full bg-[#efede3]/8 hover:bg-[#efede3] text-[#efede3] hover:text-[#0a0a0a] flex items-center justify-center transition-all duration-300 border border-[#efede3]/10 hover:border-transparent hover:scale-105"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
                 </a>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---- CAPABILITIES ---- */}
-      <section className="band band-soft">
-        <div style={container}>
-          <h2 className="section-title">What we do</h2>
-          <div className="grid-3">
-            {capabilities.map((c, i) => (
-              <div key={c.title} className="cap-card" style={{ animationDelay: `${i * 0.1 + 0.1}s` }}>
-                <h3 className="cap-title">{c.title}</h3>
-                <p className="cap-desc">{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---- ABOUT / LAB ---- */}
-      <section id="about" className="band">
-        <div style={{ ...container, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "3rem", alignItems: "center" }}>
-          <div
-            style={{
-              width: "18rem",
-              height: "18rem",
-              maxWidth: "100%",
-              borderRadius: "50%",
-              overflow: "hidden",
-              background: "radial-gradient(circle at 30% 30%, #00331d, #0a0a0a)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "0 auto",
-            }}
-          >
-            <img src="/gar-logo.png" alt="Gar AI Labs" style={{ width: "6rem", filter: "brightness(0) invert(1)" }} />
-          </div>
-          <div>
-            <h2 className="section-title" style={{ textAlign: "left" }}>Founder story</h2>
-            <p className="cap-desc" style={{ fontSize: "1.05rem" }}>
-              As a student builder passionate about meaningful technology, I develop
-              projects that solve real problems in my community — from market analysis
-              tools to campus trading platforms. Each is built with curiosity, rigor,
-              and a commitment to open research.
-            </p>
-            <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
-              <a href="#" className="ulink" style={{ fontWeight: 600, color: BRAND.primary }}>LinkedIn</a>
-              <a href="#" className="ulink" style={{ fontWeight: 600, color: BRAND.primary }}>GitHub</a>
-              <a href="#" className="ulink" style={{ fontWeight: 600, color: BRAND.primary }}>X / Twitter</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---- CONTACT ---- */}
-      <section id="contact" className="band band-soft" style={{ textAlign: "center" }}>
-        <div style={container}>
-          <p className="contact-label">Contact us</p>
-          <a href="mailto:hello@garailabs.tech" className="ulink contact-email">
-            hello@garailabs.tech
-          </a>
-        </div>
-      </section>
-
-      {/* ---- DARK FOOTER (separates main site from secondary info) ---- */}
-      <footer className="dark-footer">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <span className="footer-wordmark">garailabs</span>
-            <p className="footer-tag">Building Intelligence</p>
-          </div>
-
-          <nav className="footer-nav">
-            <a href="#" className="footer-link">Home</a>
-            <a href="#work" className="footer-link">Work</a>
-            <a href="#about" className="footer-link">Lab</a>
-            <a href="#contact" className="footer-link">Contact</a>
-          </nav>
-
-          <div className="footer-social">
-            <a href="#" aria-label="LinkedIn" className="social-btn"><LinkedInIcon /></a>
-            <a href="#" aria-label="X" className="social-btn"><XIcon /></a>
-            <a href="#" aria-label="GitHub" className="social-btn"><GitHubIcon /></a>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Gar AI Labs. All rights reserved.</span>
-          <span className="footer-url">https://www.garailabs.tech</span>
-        </div>
-      </footer>
+      <ContactSection />
+      <Footer />
     </main>
   );
 }
-
-const smallLink: React.CSSProperties = {
-  fontSize: "0.85rem",
-  fontWeight: 500,
-  letterSpacing: "0.02em",
-  color: BRAND.ink,
-};
-
-const container: React.CSSProperties = {
-  maxWidth: "72rem",
-  margin: "0 auto",
-  padding: "0 1.5rem",
-};
