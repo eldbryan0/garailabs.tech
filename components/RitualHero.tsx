@@ -1,21 +1,22 @@
 'use client'
 
 /**
- * THE ONYX ORACLE — Continuous Video Scroll Ritual Engine
+ * THE ONYX ORACLE — Apple-Grade Canvas Image Sequence Scroll Engine
  * ---------------------------------------------------------------------------
- * Production implementation: Next.js + GSAP ScrollTrigger + Lenis.
- * Directly scrubs /hero/ritual_1440.mp4 driven 1:1 by user scroll.
+ * Renders 804 high-resolution WebP frames on an HTML5 Canvas using GSAP ScrollTrigger + Lenis.
+ * Features smooth physics-based frame lerping, progressive preloading, zero decoder latency,
+ * and 100% deterministic scroll locking.
  */
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const TOTAL_FRAMES = 804
 const PUSH_START = 0.75
 const PUSH_AMOUNT = 0.12
-const DURATION = 26.819 // Master video duration in seconds (from animation.mp4)
 
 type Beat = {
   eyebrow: string
@@ -59,16 +60,41 @@ interface RitualHeroProps {
 
 export default function RitualHero({ onOpenModal }: RitualHeroProps) {
   const root = useRef<HTMLDivElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
   const wordmarkRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
+  const [loadedCount, setLoadedCount] = useState(0)
+
+  const imagesRef = useRef<HTMLImageElement[]>([])
+  const activeFrameRef = useRef(0)
+
+  useEffect(() => {
+    // Preload image sequence into memory
+    const imgs: HTMLImageElement[] = []
+    let loaded = 0
+
+    for (let i = 1; i <= TOTAL_FRAMES; i++) {
+      const img = new Image()
+      const padIndex = String(i).padStart(4, '0')
+      img.src = `/hero/frames/f_${padIndex}.webp`
+      img.onload = () => {
+        loaded++
+        setLoadedCount(loaded)
+      }
+      imgs.push(img)
+    }
+    imagesRef.current = imgs
+  }, [])
 
   useEffect(() => {
     const el = root.current
-    const vid = videoRef.current
-    if (!el || !vid) return
+    const canvas = canvasRef.current
+    if (!el || !canvas) return
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
@@ -89,118 +115,138 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       return 0
     }
 
-    // Force video paused state initially
-    vid.pause()
-    vid.currentTime = 0
+    // Set canvas dimensions to viewport
+    const setCanvasSize = () => {
+      canvas.width = window.innerWidth * (window.devicePixelRatio || 1)
+      canvas.height = window.innerHeight * (window.devicePixelRatio || 1)
+    }
+    setCanvasSize()
+    window.addEventListener('resize', setCanvasSize)
 
-    const ctx = gsap.context(() => {
-      let targetTime = 0
-      const playhead = { time: 0 }
+    let targetFrame = 0
+    let currentFrame = 0
 
-      // Silky smooth rAF lerp for continuous video scrubbing
-      const syncVideoFrame = () => {
-        if (!vid) return
-        if (vid.readyState >= 2) {
-          playhead.time += (targetTime - playhead.time) * 0.15
-          if (Math.abs(targetTime - playhead.time) < 0.001) {
-            playhead.time = targetTime
-          }
-          try {
-            vid.currentTime = playhead.time
-          } catch {
-            // Ignore seek interruptions
-          }
-        }
+    // Render frame to canvas with object-fit contain scaling
+    const renderCanvasFrame = (frameIdx: number, scale: number) => {
+      const img = imagesRef.current[frameIdx]
+      if (!img || !img.complete || img.naturalWidth === 0) return
+
+      const cw = canvas.width
+      const ch = canvas.height
+      ctx.clearRect(0, 0, cw, ch)
+
+      const iw = img.naturalWidth
+      const ih = img.naturalHeight
+      const imageAspect = iw / ih
+      const canvasAspect = cw / ch
+
+      let renderWidth = cw
+      let renderHeight = ch
+
+      if (canvasAspect > imageAspect) {
+        renderHeight = ch
+        renderWidth = ch * imageAspect
+      } else {
+        renderWidth = cw
+        renderHeight = cw / imageAspect
       }
 
-      gsap.ticker.add(syncVideoFrame)
+      // Apply push-in scale
+      renderWidth *= scale
+      renderHeight *= scale
 
-      // Optimal 500vh scroll distance for responsive, smooth video scrub
-      const scrollDistance = mobile ? '+=400%' : '+=500%'
+      const x = (cw - renderWidth) / 2
+      const y = (ch - renderHeight) / 2
 
-      const st = ScrollTrigger.create({
+      ctx.drawImage(img, x, y, renderWidth, renderHeight)
+    }
+
+    // Smooth physics lerp loop
+    const tick = () => {
+      currentFrame += (targetFrame - currentFrame) * 0.14
+      const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1)
+
+      if (frameToDraw !== activeFrameRef.current) {
+        activeFrameRef.current = frameToDraw
+        const push = frameToDraw / TOTAL_FRAMES <= PUSH_START ? 0 : smooth((frameToDraw / TOTAL_FRAMES - PUSH_START) / (1 - PUSH_START))
+        const scaleVal = 1 + PUSH_AMOUNT * push
+        renderCanvasFrame(frameToDraw, scaleVal)
+      }
+    }
+
+    gsap.ticker.add(tick)
+
+    // Smooth 600vh scroll distance for satisfying, responsive Apple-style feel
+    const scrollDistance = mobile ? '+=500%' : '+=600%'
+
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: 'top top',
+      end: scrollDistance,
+      pin: true,
+      scrub: 0.5,
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        const p = self.progress
+
+        // Map scroll progress 0.00 to 1.00 directly to target frame 0 to 803
+        targetFrame = Math.floor(p * (TOTAL_FRAMES - 1))
+
+        // Header Wordmark & Scroll Hint
+        if (wordmarkRef.current) {
+          wordmarkRef.current.style.opacity = Math.max(0, 1 - p / 0.12).toFixed(3)
+        }
+        if (hintRef.current) {
+          hintRef.current.style.opacity = Math.max(0, 1 - p / 0.03).toFixed(3)
+        }
+
+        // Scrim & CTA gate
+        const c = Math.min(Math.max((p - 0.94) / 0.05, 0), 1)
+        if (scrimRef.current) {
+          scrimRef.current.style.opacity = Math.min(Math.max((p - 0.90) / 0.07, 0), 1).toFixed(3)
+        }
+        if (ctaRef.current) {
+          ctaRef.current.style.opacity = c.toFixed(3)
+          ctaRef.current.style.transform = `translateX(-50%) translateY(${((1 - c) * 16).toFixed(2)}px)`
+          ctaRef.current.style.pointerEvents = c > 0.6 ? 'auto' : 'none'
+        }
+      },
+    })
+
+    // Copy beats scroll animation
+    gsap.utils.toArray<HTMLElement>('[data-beat]').forEach((node) => {
+      const enter = parseFloat(node.dataset.enter!)
+      const exit = parseFloat(node.dataset.exit!)
+      ScrollTrigger.create({
         trigger: el,
         start: 'top top',
         end: scrollDistance,
-        pin: true,
-        scrub: 0.4,
-        anticipatePin: 1,
+        scrub: true,
         onUpdate: (self) => {
           const p = self.progress
-
-          // 1. Direct Video Scrubbing Target
-          targetTime = p * DURATION
-
-          // 2. Camera B Push-In (12% push starting at 75% scroll progress)
-          const push = p <= PUSH_START ? 0 : smooth((p - PUSH_START) / (1 - PUSH_START))
-          const scaleVal = (1 + PUSH_AMOUNT * push).toFixed(4)
-          gsap.set(vid, { scale: scaleVal, force3D: true })
-
-          // 3. Header Wordmark & Scroll Hint
-          if (wordmarkRef.current) {
-            wordmarkRef.current.style.opacity = Math.max(0, 1 - p / 0.12).toFixed(3)
-          }
-          if (hintRef.current) {
-            hintRef.current.style.opacity = Math.max(0, 1 - p / 0.03).toFixed(3)
-          }
-
-          // 4. Scrim & CTA gate
-          const c = Math.min(Math.max((p - 0.94) / 0.05, 0), 1)
-          if (scrimRef.current) {
-            scrimRef.current.style.opacity = Math.min(Math.max((p - 0.90) / 0.07, 0), 1).toFixed(3)
-          }
-          if (ctaRef.current) {
-            ctaRef.current.style.opacity = c.toFixed(3)
-            ctaRef.current.style.transform = `translateX(-50%) translateY(${((1 - c) * 16).toFixed(2)}px)`
-            ctaRef.current.style.pointerEvents = c > 0.6 ? 'auto' : 'none'
-          }
+          const o = fadeRange(p, enter, exit)
+          gsap.set(node, { opacity: o, y: (1 - o) * 22, force3D: true })
         },
       })
+    })
 
-      // Copy beats scroll animation
-      gsap.utils.toArray<HTMLElement>('[data-beat]').forEach((node) => {
-        const enter = parseFloat(node.dataset.enter!)
-        const exit = parseFloat(node.dataset.exit!)
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top top',
-          end: scrollDistance,
-          scrub: true,
-          onUpdate: (self) => {
-            const p = self.progress
-            const o = fadeRange(p, enter, exit)
-            gsap.set(node, { opacity: o, y: (1 - o) * 22, force3D: true })
-          },
-        })
-      })
-
-      return () => {
-        gsap.ticker.remove(syncVideoFrame)
-        st.kill()
-      }
-    }, root)
-
-    return () => ctx.revert()
+    return () => {
+      window.removeEventListener('resize', setCanvasSize)
+      gsap.ticker.remove(tick)
+      st.kill()
+      ctx.revert && ctx.revert()
+    }
   }, [])
 
   return (
     <div ref={root} className="ritual">
       <div className="ritual__stage">
-        <video
-          ref={videoRef}
+        {/* Apple-style Canvas Engine */}
+        <canvas
+          ref={canvasRef}
           className="ritual__video"
-          poster="/hero/poster.webp"
-          playsInline
-          muted
-          preload="auto"
-          onLoadedData={(e) => {
-            const v = e.currentTarget
-            v.pause()
-            v.currentTime = 0
-          }}
-        >
-          <source src="/hero/ritual_1440.mp4" type="video/mp4" />
-        </video>
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        />
 
         <div ref={scrimRef} className="ritual__scrim" />
 
