@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import OnyxOracleIntegration from "@/components/OnyxOracleIntegration";
 import BoomerangPanel from "@/components/BoomerangPanel";
 import WandorSection from "@/components/WandorSection";
 import MarqueeSection from "@/components/motion/MarqueeSection";
@@ -28,6 +29,9 @@ export default function Home() {
       {/* 1. Main Hero -- Kept completely intact */}
       <Navbar />
       <Hero />
+
+      {/* 1.5 Onyx Oracle Integration (Ritual & Phase I Verdicts) */}
+      <OnyxOracleIntegration />
 
       {/* 2. Scroll-Driven Dual-Row Marquee Section */}
       <MarqueeSection />
