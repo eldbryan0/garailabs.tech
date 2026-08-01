@@ -3,12 +3,12 @@
 /**
  * THE ONYX ORACLE — Apple-Grade Canvas Image Sequence Scroll Engine
  * ---------------------------------------------------------------------------
- * Renders 804 high-resolution WebP frames on an HTML5 Canvas using GSAP ScrollTrigger + Lenis.
- * Features smooth physics-based frame lerping, progressive preloading, zero decoder latency,
- * and 100% deterministic scroll locking.
+ * Renders 804 high-resolution JPG frames on an HTML5 Canvas using GSAP ScrollTrigger + Lenis.
+ * Features progressive frame preloading, zero decoder latency, instant poster fallback,
+ * and 100% deterministic scroll locking across Vercel CDN deployment.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -65,25 +65,25 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
   const hintRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
-  const [loadedCount, setLoadedCount] = useState(0)
 
-  const imagesRef = useRef<HTMLImageElement[]>([])
-  const activeFrameRef = useRef(0)
+  const imagesRef = useRef<(HTMLImageElement | null)[]>([])
+  const activeFrameRef = useRef(-1)
+  const posterImgRef = useRef<HTMLImageElement | null>(null)
 
   useEffect(() => {
-    // Preload image sequence into memory
-    const imgs: HTMLImageElement[] = []
-    let loaded = 0
+    // 1. Instant poster image load
+    const poster = new Image()
+    poster.src = '/hero/poster.webp'
+    posterImgRef.current = poster
+
+    // 2. Preload 804 JPG frames asynchronously
+    const imgs: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null)
 
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
       const img = new Image()
       const padIndex = String(i).padStart(4, '0')
-      img.src = `/hero/frames/f_${padIndex}.webp`
-      img.onload = () => {
-        loaded++
-        setLoadedCount(loaded)
-      }
-      imgs.push(img)
+      img.src = `/hero/frames/f_${padIndex}.jpg`
+      imgs[i - 1] = img
     }
     imagesRef.current = imgs
   }, [])
@@ -115,7 +115,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       return 0
     }
 
-    // Set canvas dimensions to viewport
+    // Set canvas dimensions to viewport size
     const setCanvasSize = () => {
       canvas.width = window.innerWidth * (window.devicePixelRatio || 1)
       canvas.height = window.innerHeight * (window.devicePixelRatio || 1)
@@ -126,17 +126,14 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
     let targetFrame = 0
     let currentFrame = 0
 
-    // Render frame to canvas with object-fit contain scaling
-    const renderCanvasFrame = (frameIdx: number, scale: number) => {
-      const img = imagesRef.current[frameIdx]
-      if (!img || !img.complete || img.naturalWidth === 0) return
-
+    // Render image to canvas with object-fit contain scaling
+    const drawImageToCanvas = (img: HTMLImageElement, scale: number) => {
       const cw = canvas.width
       const ch = canvas.height
       ctx.clearRect(0, 0, cw, ch)
 
-      const iw = img.naturalWidth
-      const ih = img.naturalHeight
+      const iw = img.naturalWidth || 1920
+      const ih = img.naturalHeight || 1080
       const imageAspect = iw / ih
       const canvasAspect = cw / ch
 
@@ -161,7 +158,16 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       ctx.drawImage(img, x, y, renderWidth, renderHeight)
     }
 
-    // Smooth physics lerp loop
+    const renderCanvasFrame = (frameIdx: number, scale: number) => {
+      const img = imagesRef.current[frameIdx]
+      if (img && img.complete && img.naturalWidth > 0) {
+        drawImageToCanvas(img, scale)
+      } else if (posterImgRef.current && posterImgRef.current.complete) {
+        drawImageToCanvas(posterImgRef.current, scale)
+      }
+    }
+
+    // Smooth physics lerp loop (rAF)
     const tick = () => {
       currentFrame += (targetFrame - currentFrame) * 0.14
       const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1)
@@ -176,7 +182,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
 
     gsap.ticker.add(tick)
 
-    // Smooth 600vh scroll distance for satisfying, responsive Apple-style feel
+    // Smooth 600vh scroll distance for satisfying, responsive feel
     const scrollDistance = mobile ? '+=500%' : '+=600%'
 
     const st = ScrollTrigger.create({
@@ -234,7 +240,6 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       window.removeEventListener('resize', setCanvasSize)
       gsap.ticker.remove(tick)
       st.kill()
-      ctx.revert && ctx.revert()
     }
   }, [])
 
