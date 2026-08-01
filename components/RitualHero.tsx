@@ -1,25 +1,21 @@
 'use client'
 
 /**
- * THE ONYX ORACLE — Deterministic 1:1 Frame-Scrubbing Ritual Hero Engine
+ * THE ONYX ORACLE — Continuous Video Scroll Ritual Engine
  * ---------------------------------------------------------------------------
- * Integrated into Gar AI Labs main website directly underneath Hero.
- * Quantizes frame updates strictly to discrete 1/30s steps.
+ * Production implementation: Next.js + GSAP ScrollTrigger + Lenis.
+ * Directly scrubs /hero/ritual_1440.mp4 driven 1:1 by user scroll.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const STOPS = [0.00, 0.20, 0.375, 0.66, 0.90, 1.00]
-const DISSOLVE = 0.055
 const PUSH_START = 0.75
 const PUSH_AMOUNT = 0.12
-const DURATION = 26.819 // Master video duration in seconds
-const FPS = 30
-const FRAME_DURATION = 1 / FPS
+const DURATION = 26.819 // Master video duration in seconds (from animation.mp4)
 
 type Beat = {
   eyebrow: string
@@ -64,32 +60,15 @@ interface RitualHeroProps {
 export default function RitualHero({ onOpenModal }: RitualHeroProps) {
   const root = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const figureRef = useRef<HTMLDivElement>(null)
   const wordmarkRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
-  const imgsRef = useRef<(HTMLImageElement | null)[]>([])
-
-  const [useVideo, setUseVideo] = useState(true)
-
-  useEffect(() => {
-    const testVid = document.createElement('video')
-    testVid.src = '/hero/ritual_1440.mp4'
-    testVid.oncanplay = () => setUseVideo(true)
-    testVid.onerror = () => setUseVideo(false)
-  }, [])
 
   useEffect(() => {
     const el = root.current
-    const figure = figureRef.current
     const vid = videoRef.current
-    if (!el) return
-
-    if (vid) {
-      vid.pause()
-      vid.currentTime = 0
-    }
+    if (!el || !vid) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
@@ -98,37 +77,6 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
 
     function smooth(t: number) {
       return t * t * (3 - 2 * t)
-    }
-
-    function frameOpacities(p: number) {
-      const out = new Array(STOPS.length).fill(0)
-      if (p <= STOPS[0]) {
-        out[0] = 1
-        return out
-      }
-      if (p >= STOPS[STOPS.length - 1]) {
-        out[STOPS.length - 1] = 1
-        return out
-      }
-
-      for (let i = 0; i < STOPS.length - 1; i++) {
-        const a = STOPS[i]
-        const b = STOPS[i + 1]
-        if (p >= a && p <= b) {
-          const span = b - a
-          const d = Math.min(DISSOLVE, span * 0.9)
-          const startFade = b - d
-          if (p < startFade) {
-            out[i] = 1
-          } else {
-            const t = smooth((p - startFade) / d)
-            out[i] = 1 - t
-            out[i + 1] = t
-          }
-          return out
-        }
-      }
-      return out
     }
 
     function fadeRange(p: number, enter: number, exit: number) {
@@ -141,41 +89,54 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       return 0
     }
 
+    // Force video paused state initially
+    vid.pause()
+    vid.currentTime = 0
+
     const ctx = gsap.context(() => {
-      const scrollDistance = mobile ? '+=3000%' : '+=4000%'
+      let targetTime = 0
+      const playhead = { time: 0 }
+
+      // Silky smooth rAF lerp for continuous video scrubbing
+      const syncVideoFrame = () => {
+        if (!vid) return
+        if (vid.readyState >= 2) {
+          playhead.time += (targetTime - playhead.time) * 0.15
+          if (Math.abs(targetTime - playhead.time) < 0.001) {
+            playhead.time = targetTime
+          }
+          try {
+            vid.currentTime = playhead.time
+          } catch {
+            // Ignore seek interruptions
+          }
+        }
+      }
+
+      gsap.ticker.add(syncVideoFrame)
+
+      // Optimal 500vh scroll distance for responsive, smooth video scrub
+      const scrollDistance = mobile ? '+=400%' : '+=500%'
 
       const st = ScrollTrigger.create({
         trigger: el,
         start: 'top top',
         end: scrollDistance,
         pin: true,
-        scrub: 0.05,
+        scrub: 0.4,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress
 
-          if (useVideo && vid) {
-            if (!vid.paused) vid.pause()
-            const rawTime = p * DURATION
-            const quantizedTime = Math.round(rawTime / FRAME_DURATION) * FRAME_DURATION
-            if (vid.readyState >= 2 && Math.abs(vid.currentTime - quantizedTime) >= FRAME_DURATION * 0.5) {
-              vid.currentTime = quantizedTime
-            }
-          } else {
-            const ops = frameOpacities(p)
-            imgsRef.current.forEach((img, idx) => {
-              if (img) img.style.opacity = ops[idx].toFixed(4)
-            })
-          }
+          // 1. Direct Video Scrubbing Target
+          targetTime = p * DURATION
 
+          // 2. Camera B Push-In (12% push starting at 75% scroll progress)
           const push = p <= PUSH_START ? 0 : smooth((p - PUSH_START) / (1 - PUSH_START))
           const scaleVal = (1 + PUSH_AMOUNT * push).toFixed(4)
-          if (useVideo && vid) {
-            gsap.set(vid, { scale: scaleVal, force3D: true })
-          } else if (figure) {
-            figure.style.transform = `scale(${scaleVal})`
-          }
+          gsap.set(vid, { scale: scaleVal, force3D: true })
 
+          // 3. Header Wordmark & Scroll Hint
           if (wordmarkRef.current) {
             wordmarkRef.current.style.opacity = Math.max(0, 1 - p / 0.12).toFixed(3)
           }
@@ -183,6 +144,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
             hintRef.current.style.opacity = Math.max(0, 1 - p / 0.03).toFixed(3)
           }
 
+          // 4. Scrim & CTA gate
           const c = Math.min(Math.max((p - 0.94) / 0.05, 0), 1)
           if (scrimRef.current) {
             scrimRef.current.style.opacity = Math.min(Math.max((p - 0.90) / 0.07, 0), 1).toFixed(3)
@@ -195,6 +157,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
         },
       })
 
+      // Copy beats scroll animation
       gsap.utils.toArray<HTMLElement>('[data-beat]').forEach((node) => {
         const enter = parseFloat(node.dataset.enter!)
         const exit = parseFloat(node.dataset.exit!)
@@ -212,47 +175,32 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       })
 
       return () => {
+        gsap.ticker.remove(syncVideoFrame)
         st.kill()
       }
     }, root)
 
     return () => ctx.revert()
-  }, [useVideo])
+  }, [])
 
   return (
     <div ref={root} className="ritual">
       <div className="ritual__stage">
-        {useVideo ? (
-          <video
-            ref={videoRef}
-            className="ritual__video"
-            poster="/hero/poster.webp"
-            playsInline
-            muted
-            preload="auto"
-            onLoadedData={(e) => {
-              const v = e.currentTarget
-              v.pause()
-              v.currentTime = 0
-            }}
-          >
-            <source src="/hero/ritual_1440.mp4" type="video/mp4" />
-          </video>
-        ) : (
-          <div ref={figureRef} className="figure" aria-hidden="true">
-            {[1, 2, 3, 4, 5, 6].map((num, i) => (
-              <img
-                key={num}
-                ref={(el) => { imgsRef.current[i] = el }}
-                src={`/hero/kf0${num}.webp`}
-                alt=""
-                data-kf={i}
-                data-static={i === 0 ? true : undefined}
-                style={{ opacity: i === 0 ? 1 : 0 }}
-              />
-            ))}
-          </div>
-        )}
+        <video
+          ref={videoRef}
+          className="ritual__video"
+          poster="/hero/poster.webp"
+          playsInline
+          muted
+          preload="auto"
+          onLoadedData={(e) => {
+            const v = e.currentTarget
+            v.pause()
+            v.currentTime = 0
+          }}
+        >
+          <source src="/hero/ritual_1440.mp4" type="video/mp4" />
+        </video>
 
         <div ref={scrimRef} className="ritual__scrim" />
 
