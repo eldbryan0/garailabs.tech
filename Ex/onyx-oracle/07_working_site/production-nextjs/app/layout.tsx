@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import SmoothScroll from '@/components/SmoothScroll'
-import AudioAmbientToggle from '@/components/AudioAmbientToggle'
+import SmoothScroll from '../components/SmoothScroll'
+import AudioAmbientToggle from '../components/AudioAmbientToggle'
 import './globals.css'
 
 export const metadata: Metadata = {

@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import RitualHero from '@/components/RitualHero'
-import AudienceModal from '@/components/AudienceModal'
+import RitualHero from '../components/RitualHero'
+import AudienceModal from '../components/AudienceModal'
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false)
