@@ -15,6 +15,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const TOTAL_FRAMES = 804
+const BASE_SCALE = 0.80 // Shrunk down by 20% across the entire video
 const PUSH_START = 0.75
 const PUSH_AMOUNT = 0.12
 
@@ -126,7 +127,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
     let targetFrame = 0
     let currentFrame = 0
 
-    // Render image to canvas with object-fit contain scaling
+    // Render image to canvas with object-fit contain scaling & 20% shrink factor
     const drawImageToCanvas = (img: HTMLImageElement, scale: number) => {
       const cw = canvas.width
       const ch = canvas.height
@@ -148,9 +149,9 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
         renderHeight = cw / imageAspect
       }
 
-      // Apply push-in scale
-      renderWidth *= scale
-      renderHeight *= scale
+      // Apply base shrink factor (20% smaller) and scroll push-in scale
+      renderWidth *= BASE_SCALE * scale
+      renderHeight *= BASE_SCALE * scale
 
       const x = (cw - renderWidth) / 2
       const y = (ch - renderHeight) / 2
