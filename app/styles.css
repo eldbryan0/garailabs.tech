@@ -11,11 +11,8 @@
    ========================================================= */
 
 .hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--onyx-ink);
 }
-
 
 :root {
   --onyx-ink: #0a0a0a;
