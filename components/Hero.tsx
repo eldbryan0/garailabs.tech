@@ -13,18 +13,18 @@ const BRAND = {
 
 export default function Hero() {
   const wordStyle: React.CSSProperties = {
-    fontSize: "min(clamp(2.4rem, 10vw, 7rem), 15vh)",
+    fontSize: "min(clamp(2.0rem, 7.5vw, 5.5rem), 12vh)",
     fontWeight: 800,
-    lineHeight: 0.9,
+    lineHeight: 0.95,
     color: BRAND.onyxInk,
     letterSpacing: "-0.02em",
   };
 
-  // 3-Word Slogan display
+  // Custom Slogan: DREAM, EXPERIMENT, BE REWARDED
   const sloganWords = [
-    { first: "Bu", accent: "i", last: "ld", href: "/#work" },
-    { first: "Sh", accent: "i", last: "p", href: "/#work" },
-    { first: "Gr", accent: "o", last: "w", href: "/#lab" },
+    { first: "Dr", accent: "e", last: "am", href: "/#work" },
+    { first: "Experi", accent: "m", last: "ent", href: "/#work" },
+    { first: "Be Re", accent: "w", last: "arded", href: "/#lab" },
   ];
 
   return (
@@ -79,7 +79,7 @@ export default function Hero() {
           position: "relative",
           zIndex: 10,
           width: "100%",
-          maxWidth: "64rem",
+          maxWidth: "68rem",
           padding: "6rem 1.5rem 4rem",
           textAlign: "center",
           display: "flex",
@@ -107,7 +107,7 @@ export default function Hero() {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: "min(0.5vh, 0.4rem)",
+            gap: "min(0.6vh, 0.5rem)",
             marginBottom: "min(3vh, 2rem)",
           }}
         >
