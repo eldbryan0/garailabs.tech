@@ -17,8 +17,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <link rel="preload" as="image" href="/hero/poster.webp" />
-        <link rel="preload" as="image" href="/hero/kf01.webp" />
-        <link rel="preload" as="image" href="/hero/kf04.webp" />
       </head>
       <body>
         <AudioAmbientToggle />
