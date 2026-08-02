@@ -20,10 +20,11 @@ export default function Hero() {
     letterSpacing: "-0.02em",
   };
 
-  const navItems = [
-    { first: "Ho", accent: "m", last: "e", href: "/#work" },
-    { first: "Wo", accent: "r", last: "k", href: "/#work" },
-    { first: "La", accent: "b", last: "b", href: "/#lab" },
+  // 3-Word Slogan display
+  const sloganWords = [
+    { first: "Bu", accent: "i", last: "ld", href: "/#work" },
+    { first: "Sh", accent: "i", last: "p", href: "/#work" },
+    { first: "Gr", accent: "o", last: "w", href: "/#lab" },
   ];
 
   return (
@@ -110,8 +111,8 @@ export default function Hero() {
             marginBottom: "min(3vh, 2rem)",
           }}
         >
-          {navItems.map((item, idx) => (
-            <div key={item.first + item.last} className="overflow-hidden">
+          {sloganWords.map((item, idx) => (
+            <div key={item.first + item.last + idx} className="overflow-hidden">
               <motion.div
                 initial={{ y: "110%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
