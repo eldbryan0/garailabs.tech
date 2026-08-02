@@ -4,7 +4,7 @@
  * THE ONYX ORACLE — Apple-Grade Canvas Image Sequence Scroll Engine
  * ---------------------------------------------------------------------------
  * Renders 804 high-resolution JPG frames on an HTML5 Canvas using GSAP ScrollTrigger + Lenis.
- * Character is bottom-aligned to the visible screen throughout the video sequence.
+ * Fills viewport height cleanly without top black gaps or non-video asset overlays.
  */
 
 import { useEffect, useRef } from 'react'
@@ -14,7 +14,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const TOTAL_FRAMES = 804
-const BASE_SCALE = 0.80 // Shrunk down by 20% across the entire video
 const PUSH_START = 0.75
 const PUSH_AMOUNT = 0.12
 
@@ -68,15 +67,9 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
 
   const imagesRef = useRef<(HTMLImageElement | null)[]>([])
   const activeFrameRef = useRef(-1)
-  const posterImgRef = useRef<HTMLImageElement | null>(null)
 
   useEffect(() => {
-    // 1. Instant poster image load
-    const poster = new Image()
-    poster.src = '/hero/poster.webp'
-    posterImgRef.current = poster
-
-    // 2. Preload 804 JPG frames asynchronously
+    // Preload 804 JPG frame sequence asynchronously (only video frames)
     const imgs: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null)
 
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
@@ -126,7 +119,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
     let targetFrame = 0
     let currentFrame = 0
 
-    // Render image to canvas bottom-aligned to the visible screen
+    // Render frame filling canvas height without top black gap
     const drawImageToCanvas = (img: HTMLImageElement, scale: number) => {
       const cw = canvas.width
       const ch = canvas.height
@@ -148,13 +141,12 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
         renderHeight = cw / imageAspect
       }
 
-      // Apply base shrink factor (20% smaller) and scroll push-in scale
-      renderWidth *= BASE_SCALE * scale
-      renderHeight *= BASE_SCALE * scale
+      // Apply scroll push-in scale
+      renderWidth *= scale
+      renderHeight *= scale
 
-      // Horizontally centered, bottom-aligned flush to the visible screen
       const x = (cw - renderWidth) / 2
-      const y = ch - renderHeight
+      const y = (ch - renderHeight) / 2
 
       ctx.drawImage(img, x, y, renderWidth, renderHeight)
     }
@@ -163,8 +155,6 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       const img = imagesRef.current[frameIdx]
       if (img && img.complete && img.naturalWidth > 0) {
         drawImageToCanvas(img, scale)
-      } else if (posterImgRef.current && posterImgRef.current.complete) {
-        drawImageToCanvas(posterImgRef.current, scale)
       }
     }
 
