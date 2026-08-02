@@ -4,8 +4,7 @@
  * THE ONYX ORACLE — Apple-Grade Canvas Image Sequence Scroll Engine
  * ---------------------------------------------------------------------------
  * Renders 804 high-resolution JPG frames on an HTML5 Canvas using GSAP ScrollTrigger + Lenis.
- * Features progressive frame preloading, zero decoder latency, instant poster fallback,
- * and 100% deterministic scroll locking across Vercel CDN deployment.
+ * Character is bottom-aligned to the visible screen throughout the video sequence.
  */
 
 import { useEffect, useRef } from 'react'
@@ -127,7 +126,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
     let targetFrame = 0
     let currentFrame = 0
 
-    // Render image to canvas with object-fit contain scaling & 20% shrink factor
+    // Render image to canvas bottom-aligned to the visible screen
     const drawImageToCanvas = (img: HTMLImageElement, scale: number) => {
       const cw = canvas.width
       const ch = canvas.height
@@ -153,8 +152,9 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
       renderWidth *= BASE_SCALE * scale
       renderHeight *= BASE_SCALE * scale
 
+      // Horizontally centered, bottom-aligned flush to the visible screen
       const x = (cw - renderWidth) / 2
-      const y = (ch - renderHeight) / 2
+      const y = ch - renderHeight
 
       ctx.drawImage(img, x, y, renderWidth, renderHeight)
     }
