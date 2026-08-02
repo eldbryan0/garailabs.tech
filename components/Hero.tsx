@@ -36,8 +36,9 @@ export default function Hero() {
         minHeight: "100dvh",
         overflow: "hidden",
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "between",
         backgroundColor: BRAND.vanilla,
       }}
     >
@@ -72,7 +73,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Hero content */}
+      {/* Main hero content (centered slogan & logo) */}
       <div
         className="hero-content"
         style={{
@@ -80,24 +81,25 @@ export default function Hero() {
           zIndex: 10,
           width: "100%",
           maxWidth: "68rem",
-          padding: "6rem 1.5rem 4rem",
+          padding: "7rem 1.5rem 2rem",
           textAlign: "center",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          flexGrow: 1,
         }}
       >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-          style={{ marginBottom: "min(3vh, 2rem)", animation: "floatY 7s ease-in-out infinite" }}
+          style={{ marginBottom: "min(2.5vh, 1.5rem)", animation: "floatY 7s ease-in-out infinite" }}
         >
           <img
             src="/gar-logo.png"
             alt="Gar AI Labs"
-            style={{ width: "min(7rem, 14vw)", height: "auto", margin: "0 auto" }}
+            style={{ width: "min(6.5rem, 13vw)", height: "auto", margin: "0 auto" }}
           />
         </motion.div>
 
@@ -108,7 +110,6 @@ export default function Hero() {
             flexDirection: "column",
             alignItems: "center",
             gap: "min(0.6vh, 0.5rem)",
-            marginBottom: "min(3vh, 2rem)",
           }}
         >
           {sloganWords.map((item, idx) => (
@@ -131,18 +132,37 @@ export default function Hero() {
             </div>
           ))}
         </nav>
+      </div>
 
+      {/* Subtexts anchored at the bottom of the visible screen */}
+      <div
+        className="hero-subtext-bottom"
+        style={{
+          position: "relative",
+          zIndex: 10,
+          width: "100%",
+          maxWidth: "36rem",
+          paddingBottom: "min(5vh, 3rem)",
+          paddingLeft: "1.5rem",
+          paddingRight: "1.5rem",
+          textAlign: "center",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "0.75rem",
+        }}
+      >
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
           className="tagline"
           style={{
-            fontSize: "min(1.1rem, 2.4vh)",
+            fontSize: "min(1.05rem, 2.2vh)",
             color: "#3a3a34",
             fontWeight: 500,
             maxWidth: "32rem",
-            margin: "0 auto min(2vh, 1.5rem)",
+            margin: 0,
           }}
         >
           Building Intelligence -- student-built, research-driven.
