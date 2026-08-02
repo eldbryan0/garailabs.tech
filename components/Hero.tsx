@@ -13,7 +13,7 @@ const BRAND = {
 
 export default function Hero() {
   const wordStyle: React.CSSProperties = {
-    fontSize: "min(clamp(2.0rem, 7.5vw, 5.5rem), 12vh)",
+    fontSize: "min(clamp(1.6rem, 5.5vw, 4.2rem), 10vh)",
     fontWeight: 800,
     lineHeight: 0.95,
     color: BRAND.onyxInk,
