@@ -58,7 +58,7 @@ export default function WandorSection() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="mailto:hello@garailabs.tech"
+              href="mailto:garailabs@gmail.com"
               className="inline-flex items-center gap-3 bg-[#0a0a0a] text-[#efede3] rounded-full pl-1.5 pr-5 py-1.5 text-xs font-semibold uppercase tracking-wide hover:bg-[#1a1a1a] transition-all duration-300 group"
             >
               <span className="w-8 h-8 rounded-full bg-[#efede3] flex items-center justify-center">

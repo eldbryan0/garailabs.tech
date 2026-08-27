@@ -38,7 +38,7 @@ const ITEMS = [
   {
     label: "Contact",
     title: "Get in Touch",
-    desc: "hello@garailabs.tech — we respond within one business day. Let&apos;s discuss your project or research need.",
+    desc: "garailabs@gmail.com — we respond within one business day. Let&apos;s discuss your project or research need.",
     video: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4",
   },
 ];

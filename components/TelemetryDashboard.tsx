@@ -91,7 +91,7 @@ export default function TelemetryDashboard() {
     <section
       ref={sectionRef}
       id="telemetry"
-      className="relative w-full py-28 md:py-40 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a] overflow-hidden"
+      className="relative w-full pt-20 md:pt-28 pb-8 md:pb-10 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a] overflow-hidden"
     >
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Header */}
@@ -190,11 +190,6 @@ export default function TelemetryDashboard() {
               {saved ? "Specs Applied" : "Apply Parameters"}
             </button>
           </div>
-        </div>
-
-        {/* Footer Note */}
-        <div className="text-[10px] font-mono text-[#0a0a0a]/30 tracking-wide">
-          TARGET_HARDWARE: AMD-MI300X &middot; PRECISION_THRESHOLD &ge; 90% &middot; COVERAGE: 27-45%
         </div>
       </div>
     </section>

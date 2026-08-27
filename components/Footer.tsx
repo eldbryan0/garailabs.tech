@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const SOCIAL = {
-  linkedin: "https://www.linkedin.com/in/dbryan-tech",
+  linkedin: "https://www.linkedin.com/in/ewoke-lenny-bryan",
   github: "https://github.com/dbryan-tech",
   x: "https://x.com/el_dbryan",
-  email: "mailto:hello@garailabs.tech",
+  email: "mailto:garailabs@gmail.com",
 };
 
 export default function Footer() {

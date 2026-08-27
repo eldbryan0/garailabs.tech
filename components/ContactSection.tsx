@@ -6,10 +6,10 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ArrowRight } from "lucide-react";
 
 const SOCIAL = {
-  linkedin: "https://www.linkedin.com/in/dbryan-tech",
+  linkedin: "https://www.linkedin.com/in/ewoke-lenny-bryan",
   github: "https://github.com/dbryan-tech",
-  x: "https://x.com/dbryan_tech",
-  email: "mailto:hello@garailabs.tech",
+  x: "https://x.com/el_dbryan",
+  email: "mailto:garailabs@gmail.com",
 };
 
 export default function ContactSection() {
@@ -40,9 +40,9 @@ export default function ContactSection() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative w-full py-28 md:py-40 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a]"
+      className="relative w-full pt-10 md:pt-14 pb-24 md:pb-32 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a]"
     >
-      <div className="max-w-4xl mx-auto space-y-16">
+      <div className="max-w-4xl mx-auto space-y-10 sm:space-y-12">
         {/* Decorative Divider */}
         <div className="divider-line">
           <span className="dot" />
@@ -72,7 +72,7 @@ export default function ContactSection() {
               href={SOCIAL.email}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0a0a0a] text-[#efede3] font-semibold tracking-wide hover:bg-[#1a1a1a] transition-all duration-300 group active:scale-[0.98] shadow-md"
             >
-              hello@garailabs.tech
+              garailabs@gmail.com
               <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
             </a>
           </div>
