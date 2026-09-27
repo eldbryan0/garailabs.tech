@@ -28,25 +28,25 @@ type Beat = {
 
 const BEATS: Beat[] = [
   {
-    eyebrow: 'I — The Premise',
-    heading: 'Not every verdict\nis announced.',
-    body: 'Some are simply carried out. We build the systems that decide before anyone thinks to ask.',
+    eyebrow: '01 / A QUESTION IN MOTION',
+    heading: 'A system with\na pulse.',
+    body: 'Before the dashboard, there is a question. We give it a shape, a rhythm, and somewhere to go next.',
     align: 'left',
     enter: 0.08,
     exit: 0.30,
   },
   {
-    eyebrow: 'II — The Proof',
-    heading: 'The record\nwas already open.',
-    body: 'Nine years. Two hundred builds. Every one of them still standing in absolute opacity.',
+    eyebrow: '02 / MAKE THE INVISIBLE LEGIBLE',
+    heading: 'Give the signal\na softer edge.',
+    body: 'Light, motion, and type become a small language for what a model is trying to say.',
     align: 'right',
     enter: 0.40,
     exit: 0.62,
   },
   {
-    eyebrow: 'III — The Promise',
-    heading: 'You will not\nneed to speak.',
-    body: 'Tell us the outcome. We will handle everything between here and there.',
+    eyebrow: '03 / LEAVE ROOM FOR SURPRISE',
+    heading: 'Know when\nto look closer.',
+    body: 'The useful bit is not certainty at every step. It is knowing where the interesting part begins.',
     align: 'left',
     enter: 0.68,
     exit: 0.88,
@@ -278,7 +278,7 @@ export default function RitualHero({ onOpenModal }: RitualHeroProps) {
 
           <div ref={ctaRef} className="cta">
             <button onClick={onOpenModal} className="oracle-cta-link">
-              Request an Audience
+              Request Architecture Brief
             </button>
           </div>
         </div>

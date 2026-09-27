@@ -90,7 +90,7 @@ export default function WandorSection() {
           {/* Left: Logo + Label */}
           <div className="flex-shrink-0 flex flex-col items-center md:items-start gap-3 md:pt-2">
             <div className="w-10 h-10 rounded-xl bg-[#0a0a0a] flex items-center justify-center p-2">
-              <img src="/gar-logo.png" alt="Gar AI Labs" className="w-full h-full object-contain filter invert" />
+              <img src="/gar-logo.png" alt="Gar AI Labs emblem insignia" className="w-full h-full object-contain filter invert" />
             </div>
             <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#62605b] leading-tight text-center md:text-left">
               Research

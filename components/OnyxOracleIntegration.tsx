@@ -12,39 +12,39 @@ export default function OnyxOracleIntegration() {
       {/* 1. SCROLL RITUAL HERO */}
       <RitualHero onOpenModal={() => setIsModalOpen(true)} />
 
-      {/* 2. PHASE I SECTION — THE VERDICTS */}
+      {/* 2. PHASE I SECTION: ARCHITECTURE */}
       <section id="verdicts" className="oracle-section">
         <div className="oracle-container">
           <div className="oracle-section-header">
-            <span className="oracle-eyebrow">Architecture &mdash; Phase I</span>
-            <h2 className="oracle-section-title">Systems that decide before anyone thinks to ask.</h2>
+            <span className="oracle-eyebrow">Architecture: Phase I</span>
+            <h2 className="oracle-section-title">A living system for the questions that refuse to sit still.</h2>
             <p className="oracle-section-desc">
-              Every verdict is rendered in silence. We build the autonomous execution frameworks and triple-barrier models that operate beyond emotional noise.
+              We turn complex research into interfaces, experiments, and small tools people can actually touch.
             </p>
           </div>
 
           <div className="oracle-grid-3">
             <div className="oracle-card">
-              <span className="oracle-card-number">01 / CAPABILITY</span>
-              <h3 className="oracle-card-title">Autonomous Execution</h3>
+              <span className="oracle-card-number">01 / START WITH A QUESTION</span>
+              <h3 className="oracle-card-title">Give the idea a shape</h3>
               <p className="oracle-card-body">
-                Lead-time enforcement guarantees every decision window is sealed and published &ge; 30 minutes ahead of structural volatility shifts.
+                Before the interface, there is a real problem. We find the gesture, story, or system that makes it click.
               </p>
             </div>
 
             <div className="oracle-card">
-              <span className="oracle-card-number">02 / INTEGRITY</span>
-              <h3 className="oracle-card-title">Absolute Opacity</h3>
+              <span className="oracle-card-number">02 / MAKE IT LEGIBLE</span>
+              <h3 className="oracle-card-title">Turn complexity into a cue</h3>
               <p className="oracle-card-body">
-                Purged and embargoed features prevent temporal leakage. Black diamond opacity refusal means internal state is never exposed to external probe.
+                Motion, type, and honest constraints do the explaining—so the important thing can be felt before it is understood.
               </p>
             </div>
 
             <div className="oracle-card">
-              <span className="oracle-card-number">03 / PRECISION</span>
-              <h3 className="oracle-card-title">Conformal Gating</h3>
+              <span className="oracle-card-number">03 / LEAVE ROOM</span>
+              <h3 className="oracle-card-title">Keep the useful surprise</h3>
               <p className="oracle-card-body">
-                Staged ensemble ladders targeting &gt; 90% precision under conformal coverage bounds, validated on un-touched multi-regime holdouts.
+                The best result is not a perfect prediction. It is a clearer next move, with enough edge left for a person to explore.
               </p>
             </div>
           </div>

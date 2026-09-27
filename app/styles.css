@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+/* Production typography: Geist Sans (SIL Open Font License).
+   The former Sofia Pro files were Fontspring DEMO builds and replaced
+   some glyphs (including "4") with watermark artwork, so they are not
+   loaded by the application. */
 
 @tailwind base;
 @tailwind components;
@@ -6,8 +9,8 @@
 
 /* =========================================================
    Gar AI Labs -- design system
-   Brand: ONYX-INK (#0a0a0a) + VANILLA / PAPER (#efede3)
-   Fonts: Kanit, Geist (body), Instrument Serif (editorial display)
+   Brand: ONYX-INK (#0a0a0a) + VANILLA / PAPER (#FAFAFA)
+   Brand: Geist Sans (SIL Open Font License) + editorial scale
    ========================================================= */
 
 .hero-heading {
@@ -15,10 +18,11 @@
 }
 
 :root {
+  --font-sans: var(--font-geist-sans), 'Geist Sans', sans-serif;
   --onyx-ink: #0a0a0a;
-  --paper: #efede3;
+  --paper: #FAFAFA;
   --onyx: #0a0a0a;
-  --vanilla: #efede3;
+  --vanilla: #FAFAFA;
   --muted: #62605b;
   --line: rgba(10, 10, 10, 0.12);
   --soft: rgba(10, 10, 10, 0.04);
@@ -52,7 +56,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--paper);
   color: var(--onyx-ink);
   -webkit-font-smoothing: antialiased;
@@ -184,7 +188,7 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
   top: 34px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: ui-serif, Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 13px;
   letter-spacing: 0.42em;
   text-transform: uppercase;
@@ -218,8 +222,8 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
 }
 
 .beat h2 {
-  font-family: ui-serif, Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 500;
   font-size: clamp(28px, 3.4vw, 46px);
   line-height: 1.12;
   margin: 0 0 16px;
@@ -340,8 +344,8 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
 }
 
 .oracle-section-title {
-  font-family: ui-serif, Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 500;
   font-size: clamp(32px, 4vw, 56px);
   line-height: 1.1;
   margin: 0 0 20px;
@@ -394,7 +398,7 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
 }
 
 .oracle-card-number {
-  font-family: ui-serif, Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 14px;
   color: var(--oracle-muted);
   letter-spacing: 0.2em;
@@ -403,9 +407,9 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
 }
 
 .oracle-card-title {
-  font-family: ui-serif, Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 500;
   margin: 0 0 16px;
   color: var(--oracle-marble);
   line-height: 1.25;
@@ -473,9 +477,9 @@ video { -webkit-tap-highlight-color: transparent; pointer-events: none; }
 }
 
 .oracle-modal-title {
-  font-family: ui-serif, Georgia, serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: 28px;
-  font-weight: 400;
+  font-weight: 500;
   margin: 0 0 10px;
   color: var(--oracle-marble);
 }

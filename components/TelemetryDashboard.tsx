@@ -91,7 +91,8 @@ export default function TelemetryDashboard() {
     <section
       ref={sectionRef}
       id="telemetry"
-      className="relative w-full pt-20 md:pt-28 pb-8 md:pb-10 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a] overflow-hidden"
+      aria-label="Real-Time Telemetry & Systems Optimization"
+      className="relative w-full pt-20 md:pt-28 pb-8 md:pb-10 px-5 sm:px-8 bg-[#FAFAFA] text-[#0a0a0a] overflow-hidden"
     >
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Header */}
@@ -154,9 +155,9 @@ export default function TelemetryDashboard() {
                 onChange={(e) => setHorizon(e.target.value)}
                 className="w-full bg-transparent border-b border-[#0a0a0a]/15 px-0 py-2.5 text-[#0a0a0a] text-sm font-semibold appearance-none focus:outline-none focus:border-[#0a0a0a]/40 transition-colors cursor-pointer"
               >
-                <option value="h=6 (30 min)" className="bg-[#efede3]">h=6 (30 min)</option>
-                <option value="h=12 (1 hour)" className="bg-[#efede3]">h=12 (1 hour)</option>
-                <option value="h=24 (2 hours)" className="bg-[#efede3]">h=24 (2 hours)</option>
+                <option value="h=6 (30 min)" className="bg-[#FAFAFA]">h=6 (30 min)</option>
+                <option value="h=12 (1 hour)" className="bg-[#FAFAFA]">h=12 (1 hour)</option>
+                <option value="h=24 (2 hours)" className="bg-[#FAFAFA]">h=24 (2 hours)</option>
               </select>
               <ChevronDown className="w-4 h-4 text-[#0a0a0a]/30 absolute right-0 top-3 pointer-events-none" />
             </div>
@@ -172,9 +173,9 @@ export default function TelemetryDashboard() {
                 onChange={(e) => setRiskModel(e.target.value)}
                 className="w-full bg-transparent border-b border-[#0a0a0a]/15 px-0 py-2.5 text-[#0a0a0a] text-sm font-semibold appearance-none focus:outline-none focus:border-[#0a0a0a]/40 transition-colors cursor-pointer"
               >
-                <option className="bg-[#efede3]">Quarter-Kelly</option>
-                <option className="bg-[#efede3]">Half-Kelly</option>
-                <option className="bg-[#efede3]">Fixed Fractional</option>
+                <option className="bg-[#FAFAFA]">Quarter-Kelly</option>
+                <option className="bg-[#FAFAFA]">Half-Kelly</option>
+                <option className="bg-[#FAFAFA]">Fixed Fractional</option>
               </select>
               <ChevronDown className="w-4 h-4 text-[#0a0a0a]/30 absolute right-0 top-3 pointer-events-none" />
             </div>

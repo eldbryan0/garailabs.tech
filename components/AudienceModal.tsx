@@ -66,18 +66,18 @@ export default function AudienceModal({ isOpen, onClose }: AudienceModalProps) {
         {submitted ? (
           <div className="oracle-modal-success">
             <div className="oracle-modal-glyph">&#x25C6;</div>
-            <h3 className="oracle-modal-title">Audience Logged.</h3>
+            <h3 className="oracle-modal-title">Inquiry Received.</h3>
             <p className="oracle-modal-subtitle">
-              Your parameters have been entered into the record. We will initiate contact through private channels.
+              Your technical parameters have been registered. An engineering lead will respond via specified channels within 24 hours.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="oracle-modal-form">
             <div className="oracle-modal-header">
-              <span className="oracle-modal-eyebrow">Protocol &mdash; Phase IV</span>
-              <h3 className="oracle-modal-title">Request an Audience</h3>
+              <span className="oracle-modal-eyebrow">Protocol: Phase IV</span>
+              <h3 className="oracle-modal-title">Request Architecture Brief</h3>
               <p className="oracle-modal-subtitle">
-                Initiate formal inquiry. Strict confidentiality and absolute opacity guaranteed under canon.
+                Initiate technical consultation. Strict non-disclosure and evaluation parameters apply.
               </p>
             </div>
 
@@ -145,7 +145,7 @@ export default function AudienceModal({ isOpen, onClose }: AudienceModalProps) {
             </div>
 
             <button type="submit" className="oracle-btn-primary">
-              Transmit Sealed Request
+              Submit Technical Request
             </button>
           </form>
         )}

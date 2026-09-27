@@ -47,7 +47,7 @@ export default function FounderSection() {
     <section
       ref={containerRef}
       id="lab"
-      className="relative w-full pt-8 md:pt-12 pb-12 md:pb-16 px-5 sm:px-8 bg-[#efede3] text-[#0a0a0a] overflow-hidden"
+      className="relative w-full pt-8 md:pt-12 pb-12 md:pb-16 px-5 sm:px-8 bg-[#FAFAFA] text-[#0a0a0a] overflow-hidden"
     >
       <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12 relative z-10">
         {/* Section Header */}
@@ -67,7 +67,7 @@ export default function FounderSection() {
                 Ewoke Lenny Bryan
               </span>
               <div className="w-8 h-8 rounded-full bg-[#0a0a0a] flex items-center justify-center p-2 shadow-sm">
-                <img src="/gar-logo.png" alt="Gar AI Labs" className="w-full h-full object-contain filter invert" />
+                <img src="/gar-logo.png" alt="Gar AI Labs emblem insignia mark" className="w-full h-full object-contain filter invert" />
               </div>
             </div>
           </FadeIn>
@@ -75,7 +75,7 @@ export default function FounderSection() {
 
         {/* Main Grid: Left Portrait & Bio | Right Story & Principles */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          
+
           {/* Left Column: Framed Circular Portrait with Multi-Ring Accents */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
             <FadeIn delay={0.15} y={30} className="relative group">
@@ -91,7 +91,7 @@ export default function FounderSection() {
                 <div className="absolute inset-1.5 sm:inset-2 rounded-full border border-[#0a0a0a]/10 pointer-events-none" />
 
                 {/* Circular Framed Photo Container */}
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl ring-1 ring-[#0a0a0a]/20 ring-offset-4 ring-offset-[#efede3] bg-[#0a0a0a]">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl ring-1 ring-[#0a0a0a]/20 ring-offset-4 ring-offset-[#FAFAFA] bg-[#0a0a0a]">
                   <Image
                     src="/founder.jpg"
                     alt="Ewoke Lenny Bryan — Founder of Gar AI Labs"
@@ -172,7 +172,7 @@ export default function FounderSection() {
 
           {/* Right Column: Editorial Narrative & Principles directly on background */}
           <div className="lg:col-span-7 space-y-8">
-            
+
             {/* Editorial Statement */}
             <FadeIn delay={0.2} y={30} className="space-y-4">
               <blockquote

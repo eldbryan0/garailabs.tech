@@ -1,0 +1,351 @@
+{
+  "hero-3": [
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/9c/9c0892e59c262cc1da34c88d977221da3f36aaef35ede7924d66b80c219be979.jpg",
+      "filename": "9c0892e59c262cc1da34c88d977221da3f36aaef35ede7924d66b80c219be979.jpg",
+      "localPath": "/assets/backup/hero-3/9c0892e59c262cc1da34c88d977221da3f36aaef35ede7924d66b80c219be979.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/cb/cb5e5ebf2a894b2cd0e47b41b1fc76a3021ca1e2d2164e68aedca123cd33144f.jpg",
+      "filename": "cb5e5ebf2a894b2cd0e47b41b1fc76a3021ca1e2d2164e68aedca123cd33144f.jpg",
+      "localPath": "/assets/backup/hero-3/cb5e5ebf2a894b2cd0e47b41b1fc76a3021ca1e2d2164e68aedca123cd33144f.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/98/989f6e3fb1763ee781695ca8471c7b5c34ee8162b73cb966a692df7183434dd6.jpg",
+      "filename": "989f6e3fb1763ee781695ca8471c7b5c34ee8162b73cb966a692df7183434dd6.jpg",
+      "localPath": "/assets/backup/hero-3/989f6e3fb1763ee781695ca8471c7b5c34ee8162b73cb966a692df7183434dd6.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/d4/d42e2bf7d2616d0f8b7133f77efbc40bfbd042fbe5dd5e2ae3bb0b0cd5bf0b00.jpg",
+      "filename": "d42e2bf7d2616d0f8b7133f77efbc40bfbd042fbe5dd5e2ae3bb0b0cd5bf0b00.jpg",
+      "localPath": "/assets/backup/hero-3/d42e2bf7d2616d0f8b7133f77efbc40bfbd042fbe5dd5e2ae3bb0b0cd5bf0b00.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/34/34ec840fc286ece83ac48705cb38c8b7bfae31022d3869530edad1e1b1305933.jpg",
+      "filename": "34ec840fc286ece83ac48705cb38c8b7bfae31022d3869530edad1e1b1305933.jpg",
+      "localPath": "/assets/backup/hero-3/34ec840fc286ece83ac48705cb38c8b7bfae31022d3869530edad1e1b1305933.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/3a/3ad7469aaf0ee239cd4a79d5cbd089e88ee36def81eff12b76288139985a8bea.jpg",
+      "filename": "3ad7469aaf0ee239cd4a79d5cbd089e88ee36def81eff12b76288139985a8bea.jpg",
+      "localPath": "/assets/backup/hero-3/3ad7469aaf0ee239cd4a79d5cbd089e88ee36def81eff12b76288139985a8bea.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/82/82d335fc097e30d74dc1b664327e735c0c2c01f807575623c72e2379f3bb3ae6.jpg",
+      "filename": "82d335fc097e30d74dc1b664327e735c0c2c01f807575623c72e2379f3bb3ae6.jpg",
+      "localPath": "/assets/backup/hero-3/82d335fc097e30d74dc1b664327e735c0c2c01f807575623c72e2379f3bb3ae6.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/d5/d55bd9d62a8a40170fdb1bab434888bb28c9f11cf7d20bd6dcbe3befe8077abe.jpg",
+      "filename": "d55bd9d62a8a40170fdb1bab434888bb28c9f11cf7d20bd6dcbe3befe8077abe.jpg",
+      "localPath": "/assets/backup/hero-3/d55bd9d62a8a40170fdb1bab434888bb28c9f11cf7d20bd6dcbe3befe8077abe.jpg"
+    }
+  ],
+  "scroll-morph": [
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/4d/4d1bff4ea8b9f400dff7ae405f92e15bd39ec76e9285c7d96017e64ba1de3ae1.jpg",
+      "filename": "4d1bff4ea8b9f400dff7ae405f92e15bd39ec76e9285c7d96017e64ba1de3ae1.jpg",
+      "localPath": "/assets/backup/scroll-morph/4d1bff4ea8b9f400dff7ae405f92e15bd39ec76e9285c7d96017e64ba1de3ae1.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/ee/ee36e332fe99d7611c43b90511db08a4f84e4545caa78e7b52e9ccffe273864b.jpg",
+      "filename": "ee36e332fe99d7611c43b90511db08a4f84e4545caa78e7b52e9ccffe273864b.jpg",
+      "localPath": "/assets/backup/scroll-morph/ee36e332fe99d7611c43b90511db08a4f84e4545caa78e7b52e9ccffe273864b.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/dd/dddeaa4e6132c65bf7ff99d197f792a30937b5cbfe97a2b1ee54a793684df52e.jpg",
+      "filename": "dddeaa4e6132c65bf7ff99d197f792a30937b5cbfe97a2b1ee54a793684df52e.jpg",
+      "localPath": "/assets/backup/scroll-morph/dddeaa4e6132c65bf7ff99d197f792a30937b5cbfe97a2b1ee54a793684df52e.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/48/487977107b5011b5e1c25289f6e4393ef555e1a92daee554788e9363b233ca14.jpg",
+      "filename": "487977107b5011b5e1c25289f6e4393ef555e1a92daee554788e9363b233ca14.jpg",
+      "localPath": "/assets/backup/scroll-morph/487977107b5011b5e1c25289f6e4393ef555e1a92daee554788e9363b233ca14.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/a1/a12509688be6c9d3b2cb26d2ea1cfce48b8a8dbf2653e17be8a3fc31bd69f162.jpg",
+      "filename": "a12509688be6c9d3b2cb26d2ea1cfce48b8a8dbf2653e17be8a3fc31bd69f162.jpg",
+      "localPath": "/assets/backup/scroll-morph/a12509688be6c9d3b2cb26d2ea1cfce48b8a8dbf2653e17be8a3fc31bd69f162.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/05/051f9e565b5b0b221384d9c27a0760febc3fb48d190c046adfda579f3614c958.jpg",
+      "filename": "051f9e565b5b0b221384d9c27a0760febc3fb48d190c046adfda579f3614c958.jpg",
+      "localPath": "/assets/backup/scroll-morph/051f9e565b5b0b221384d9c27a0760febc3fb48d190c046adfda579f3614c958.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/87/87d4f60a4465d19d14b8acefa46275df4ccd767ccea6d7f234ea5bad99cfec56.jpg",
+      "filename": "87d4f60a4465d19d14b8acefa46275df4ccd767ccea6d7f234ea5bad99cfec56.jpg",
+      "localPath": "/assets/backup/scroll-morph/87d4f60a4465d19d14b8acefa46275df4ccd767ccea6d7f234ea5bad99cfec56.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/06/0610989e0675a12c02d35aa5464e2644bf77913214b748b73a894808d2d79877.jpg",
+      "filename": "0610989e0675a12c02d35aa5464e2644bf77913214b748b73a894808d2d79877.jpg",
+      "localPath": "/assets/backup/scroll-morph/0610989e0675a12c02d35aa5464e2644bf77913214b748b73a894808d2d79877.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/fe/fe90b90751e671a9526134c4743e2fcbf6c1a24991aba273ad7418c88fc9c701.jpg",
+      "filename": "fe90b90751e671a9526134c4743e2fcbf6c1a24991aba273ad7418c88fc9c701.jpg",
+      "localPath": "/assets/backup/scroll-morph/fe90b90751e671a9526134c4743e2fcbf6c1a24991aba273ad7418c88fc9c701.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/2e/2e0452c1994fcc2130a1b8ef68e34b5ea52d1b35b80dde09b99349ad1de54598.jpg",
+      "filename": "2e0452c1994fcc2130a1b8ef68e34b5ea52d1b35b80dde09b99349ad1de54598.jpg",
+      "localPath": "/assets/backup/scroll-morph/2e0452c1994fcc2130a1b8ef68e34b5ea52d1b35b80dde09b99349ad1de54598.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/84/847dc523558808119dc4bbb5218ff862ae5f5b455f33e9a0304f2f5a4b2f0f2c.jpg",
+      "filename": "847dc523558808119dc4bbb5218ff862ae5f5b455f33e9a0304f2f5a4b2f0f2c.jpg",
+      "localPath": "/assets/backup/scroll-morph/847dc523558808119dc4bbb5218ff862ae5f5b455f33e9a0304f2f5a4b2f0f2c.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/2f/2f128763d177d6bdda3de9f0a766693406034977082bdb542138b7b74af9697b.jpg",
+      "filename": "2f128763d177d6bdda3de9f0a766693406034977082bdb542138b7b74af9697b.jpg",
+      "localPath": "/assets/backup/scroll-morph/2f128763d177d6bdda3de9f0a766693406034977082bdb542138b7b74af9697b.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/30/30f8223f1d1ecc24fc8b7a9995b8ee98449b1e9fc300c14fbccec01b6a83a0ae.jpg",
+      "filename": "30f8223f1d1ecc24fc8b7a9995b8ee98449b1e9fc300c14fbccec01b6a83a0ae.jpg",
+      "localPath": "/assets/backup/scroll-morph/30f8223f1d1ecc24fc8b7a9995b8ee98449b1e9fc300c14fbccec01b6a83a0ae.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/b4/b4df0e3e425ffce3b4f62fd7bc717e4dc90b94455f4d65d64fc07fe9721b0519.jpg",
+      "filename": "b4df0e3e425ffce3b4f62fd7bc717e4dc90b94455f4d65d64fc07fe9721b0519.jpg",
+      "localPath": "/assets/backup/scroll-morph/b4df0e3e425ffce3b4f62fd7bc717e4dc90b94455f4d65d64fc07fe9721b0519.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/90/90c625659f072e4a701c2e37fa4ca46f25c7ca8689d723e7802fe84cf17874e9.jpg",
+      "filename": "90c625659f072e4a701c2e37fa4ca46f25c7ca8689d723e7802fe84cf17874e9.jpg",
+      "localPath": "/assets/backup/scroll-morph/90c625659f072e4a701c2e37fa4ca46f25c7ca8689d723e7802fe84cf17874e9.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/6a/6aa0befc69cc3db8f3f3558d4b5e1216a5b64ceae1b86f51acf1c3f1432a8cf7.jpg",
+      "filename": "6aa0befc69cc3db8f3f3558d4b5e1216a5b64ceae1b86f51acf1c3f1432a8cf7.jpg",
+      "localPath": "/assets/backup/scroll-morph/6aa0befc69cc3db8f3f3558d4b5e1216a5b64ceae1b86f51acf1c3f1432a8cf7.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/dc/dc126cfd753dc217945d0ea2f915e539dfe4ffb5fdea02245d0f576b25a9c4dd.jpg",
+      "filename": "dc126cfd753dc217945d0ea2f915e539dfe4ffb5fdea02245d0f576b25a9c4dd.jpg",
+      "localPath": "/assets/backup/scroll-morph/dc126cfd753dc217945d0ea2f915e539dfe4ffb5fdea02245d0f576b25a9c4dd.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/ab/ab5f167fcb763aee7c3247fb8af97875998a7f519a6119da7dadd9cf73ae1a2c.jpg",
+      "filename": "ab5f167fcb763aee7c3247fb8af97875998a7f519a6119da7dadd9cf73ae1a2c.jpg",
+      "localPath": "/assets/backup/scroll-morph/ab5f167fcb763aee7c3247fb8af97875998a7f519a6119da7dadd9cf73ae1a2c.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/57/57d6e450f7068e5f3be04907dcc0815343e67df1dc82f2da0ff1c859afc1f700.jpg",
+      "filename": "57d6e450f7068e5f3be04907dcc0815343e67df1dc82f2da0ff1c859afc1f700.jpg",
+      "localPath": "/assets/backup/scroll-morph/57d6e450f7068e5f3be04907dcc0815343e67df1dc82f2da0ff1c859afc1f700.jpg"
+    },
+    {
+      "url": "https://cdn.21st.dev/assets/mirror/e4/e491359016d1494074e287dfbb55be068cffc0110017ae2257a5d4cdec193a47.jpg",
+      "filename": "e491359016d1494074e287dfbb55be068cffc0110017ae2257a5d4cdec193a47.jpg",
+      "localPath": "/assets/backup/scroll-morph/e491359016d1494074e287dfbb55be068cffc0110017ae2257a5d4cdec193a47.jpg"
+    }
+  ],
+  "image-stream": [
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/767d99bb371a54d0d36751e8cecae43c.jpg",
+      "filename": "767d99bb371a54d0d36751e8cecae43c.jpg",
+      "localPath": "/assets/backup/image-stream/767d99bb371a54d0d36751e8cecae43c.jpg"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-01.png",
+      "filename": "hero-gradients-01.png",
+      "localPath": "/assets/backup/image-stream/hero-gradients-01.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/821d815affa6496c39cbdeeec7a84603.jpg",
+      "filename": "821d815affa6496c39cbdeeec7a84603.jpg",
+      "localPath": "/assets/backup/image-stream/821d815affa6496c39cbdeeec7a84603.jpg"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/crimson_aura/crimson-aura-02.png",
+      "filename": "crimson-aura-02.png",
+      "localPath": "/assets/backup/image-stream/crimson-aura-02.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/937438c560ada1c83317f2c11b3454b0.jpg",
+      "filename": "937438c560ada1c83317f2c11b3454b0.jpg",
+      "localPath": "/assets/backup/image-stream/937438c560ada1c83317f2c11b3454b0.jpg"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hue-flow/hue-flow-01.png",
+      "filename": "hue-flow-01.png",
+      "localPath": "/assets/backup/image-stream/hue-flow-01.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/98f89cb9994f5c382ab964062c4039db.jpg",
+      "filename": "98f89cb9994f5c382ab964062c4039db.jpg",
+      "localPath": "/assets/backup/image-stream/98f89cb9994f5c382ab964062c4039db.jpg"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-03.png",
+      "filename": "moon-grade-03.png",
+      "localPath": "/assets/backup/image-stream/moon-grade-03.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/stock-images/ddcbee38be8b7274e19e132d7ab35b53.jpg",
+      "filename": "ddcbee38be8b7274e19e132d7ab35b53.jpg",
+      "localPath": "/assets/backup/image-stream/ddcbee38be8b7274e19e132d7ab35b53.jpg"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-03.png",
+      "filename": "hero-gradients-03.png",
+      "localPath": "/assets/backup/image-stream/hero-gradients-03.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hue-flow/hue-flow-02.png",
+      "filename": "hue-flow-02.png",
+      "localPath": "/assets/backup/image-stream/hue-flow-02.png"
+    },
+    {
+      "url": "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-05.png",
+      "filename": "moon-grade-05.png",
+      "localPath": "/assets/backup/image-stream/moon-grade-05.png"
+    }
+  ],
+  "project-carousel": [
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85",
+      "filename": "hf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85",
+      "filename": "hf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85",
+      "filename": "hf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85",
+      "filename": "hf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85",
+      "filename": "hf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85",
+      "filename": "hf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85",
+      "filename": "hf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85",
+      "filename": "hf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png"
+    },
+    {
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85",
+      "filename": "hf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png",
+      "localPath": "/assets/backup/project-carousel/hf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1280&q=80",
+      "filename": "photo-1618005182384-a83a8bd57fbe.jpg",
+      "localPath": "/assets/backup/project-carousel/photo-1618005182384-a83a8bd57fbe.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1280&q=80",
+      "filename": "photo-1634017839464-5c339ebe3cb4.jpg",
+      "localPath": "/assets/backup/project-carousel/photo-1634017839464-5c339ebe3cb4.jpg"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=1280&q=80",
+      "filename": "photo-1620641788421-7a1c342ea42e.jpg",
+      "localPath": "/assets/backup/project-carousel/photo-1620641788421-7a1c342ea42e.jpg"
+    }
+  ],
+  "woven-cloth": [
+    {
+      "url": "https://cdn.21st.dev/assets/localized/6a7bb45fc2ab13660d9c66de569563e928ffaaa526d6f44f5d3147d5c35699f7.jpg",
+      "filename": "aura.jpg",
+      "localPath": "/assets/backup/woven-cloth/aura.jpg",
+      "type": "background"
+    }
+  ],
+  "scripts": [
+    {
+      "url": "https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js",
+      "filename": "iconify-icon.min.js",
+      "localPath": "/assets/backup/scripts/iconify-icon.min.js",
+      "type": "script"
+    }
+  ],
+  "marquee-gifs": [
+    {
+      "url": "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
+      "filename": "hero-vitara-preview-Cjz2QYyU.gif",
+      "localPath": "/assets/backup/marquee-gifs/hero-vitara-preview-Cjz2QYyU.gif",
+      "type": "image/gif"
+    },
+    {
+      "url": "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
+      "filename": "hero-skyelite-preview-DHaZIgUv.gif",
+      "localPath": "/assets/backup/marquee-gifs/hero-skyelite-preview-DHaZIgUv.gif",
+      "type": "image/gif"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4",
+      "filename": "hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4",
+      "localPath": "/assets/backup/videos/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4",
+      "sizeBytes": 14397127,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4",
+      "filename": "hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4",
+      "localPath": "/assets/backup/videos/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4",
+      "sizeBytes": 22340534,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4",
+      "filename": "hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4",
+      "localPath": "/assets/backup/videos/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4",
+      "sizeBytes": 23545875,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4",
+      "filename": "hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4",
+      "localPath": "/assets/backup/videos/hf_20260702_080959_4cac5234-3573-464e-a5b7-76b94b8a7d61.mp4",
+      "sizeBytes": 20345671,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_102608_5fa1187d-9ac6-44fb-82ab-54376200abc0.mp4",
+      "filename": "hf_20260702_102608_5fa1187d-9ac6-44fb-82ab-54376200abc0.mp4",
+      "localPath": "/assets/backup/videos/hf_20260702_102608_5fa1187d-9ac6-44fb-82ab-54376200abc0.mp4",
+      "sizeBytes": 12092770,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260625_174131_395bc785-bb21-4e65-abf6-27c56f0764b6.mp4",
+      "filename": "hf_20260625_174131_395bc785-bb21-4e65-abf6-27c56f0764b6.mp4",
+      "localPath": "/assets/backup/videos/hf_20260625_174131_395bc785-bb21-4e65-abf6-27c56f0764b6.mp4",
+      "sizeBytes": 15120250,
+      "downloaded": true
+    },
+    {
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260525_052706_d2e390fd-1846-4fe7-a4d8-8d2f1c875358.mp4",
+      "filename": "hf_20260525_052706_d2e390fd-1846-4fe7-a4d8-8d2f1c875358.mp4",
+      "localPath": "/assets/backup/videos/hf_20260525_052706_d2e390fd-1846-4fe7-a4d8-8d2f1c875358.mp4",
+      "sizeBytes": 7230660,
+      "downloaded": true
+    }
+  ]
+}

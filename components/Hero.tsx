@@ -20,11 +20,11 @@ export default function Hero() {
     letterSpacing: "-0.02em",
   };
 
-  // Custom Slogan: DREAM, EXPERIMENT, BE REWARDED
+  // Grounded technical milestones: Research, Engineer, Deploy
   const sloganWords = [
-    { first: "Dr", accent: "e", last: "am", href: "/#work" },
-    { first: "Experi", accent: "m", last: "ent", href: "/#work" },
-    { first: "Be Re", accent: "w", last: "arded", href: "/#lab" },
+    { first: "Rese", accent: "a", last: "rch", href: "#work" },
+    { first: "Engi", accent: "n", last: "eer", href: "#work" },
+    { first: "De", accent: "p", last: "loy", href: "#work" },
   ];
 
   return (
@@ -38,7 +38,7 @@ export default function Hero() {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "between",
+        justifyContent: "space-between",
         backgroundColor: BRAND.vanilla,
       }}
     >
@@ -48,6 +48,7 @@ export default function Hero() {
         muted
         loop
         playsInline
+        aria-hidden="true"
         style={{
           position: "absolute",
           inset: 0,
@@ -90,6 +91,7 @@ export default function Hero() {
           flexGrow: 1,
         }}
       >
+        <h1 className="sr-only">Gar AI Labs — Research, Engineer, Deploy</h1>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,6 +107,7 @@ export default function Hero() {
 
         <nav
           className="hero-group"
+          aria-label="Core Capabilities"
           style={{
             display: "flex",
             flexDirection: "column",
@@ -165,21 +168,34 @@ export default function Hero() {
             margin: 0,
           }}
         >
-          Building Intelligence -- student-built, research-driven.
+          Independent AI systems, living interfaces, and the little surprises between them.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}
         >
           <Magnet padding={50} strength={2}>
             <a
-              href="#contact"
+              href="#work"
               className="ulink"
               style={{ fontWeight: 600, color: BRAND.onyxInk, fontSize: "min(1.05rem, 2.4vh)" }}
             >
-              Contact us &rarr;
+              See what moves &rarr;
+            </a>
+          </Magnet>
+
+          <span style={{ color: "#a09d94", fontSize: "0.85rem" }}>&middot;</span>
+
+          <Magnet padding={50} strength={2}>
+            <a
+              href="mailto:garailabs@gmail.com"
+              className="ulink"
+              style={{ fontWeight: 600, color: BRAND.onyxInk, fontSize: "min(1.05rem, 2.4vh)" }}
+            >
+              Say hello &rarr;
             </a>
           </Magnet>
         </motion.div>
