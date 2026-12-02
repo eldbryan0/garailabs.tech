@@ -2,6 +2,20 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.garailabs.tech"
+        }
+      ],
+      "destination": "https://garailabs.tech/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -28,7 +42,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|site\\.webmanifest)",
+      "source": "/(robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt|garailabs2026indexnow8f4c9a1e7b3d\\.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
       ]
@@ -36,15 +50,10 @@
     {
       "source": "/(.*)",
       "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!assets/|fonts/|media/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|og-image\\.png|icon-192\\.png|icon-512\\.png).*)",
-      "destination": "/index.html"
     }
   ]
 }

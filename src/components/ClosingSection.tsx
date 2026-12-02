@@ -178,7 +178,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
                   key={social.label}
                   href={social.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label={social.label === 'X' ? `X ${social.display}` : social.label}
                   className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-white"
                 >

@@ -1,0 +1,32 @@
+# Gar AI Labs — Ewoke Lenny Bryan
+
+> Official portfolio of Ewoke Lenny Bryan (Gar AI Labs, garailabs.tech), a Finance student at Kwame Nkrumah University of Science and Technology (KNUST) in Ghana who designs and ships live web and mobile products with AI.
+
+## Identity & Contact
+
+- Name: Ewoke Lenny Bryan
+- Brand / Studio: Gar AI Labs (GARAILABS)
+- Website: https://garailabs.tech/
+- Location: Kumasi & Obuasi, Ghana
+- University: Kwame Nkrumah University of Science and Technology (KNUST) — Finance
+- Email: garailabs@gmail.com
+- GitHub: https://github.com/dbryan-tech
+- LinkedIn: https://www.linkedin.com/in/ewoke-lenny-bryan
+- X (Twitter): https://x.com/el_dbryan
+
+## Shipped & Active Products
+
+- [CampusMarket](https://garailabs.tech/projects/campus-market): Live student marketplace for KNUST Obuasi Campus (https://knust.vercel.app) with Web (Next.js 16) and Android (Expo React Native) apps featuring student listings, 24-hour in-person reservations, hostel discovery, campus news, and SRC organization pages.
+- [KSBSA Quiz Portal](https://garailabs.tech/projects/ksbsa): Live timed exam practice platform (https://ksbsa.vercel.app) built in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus for Level 100 and Level 200 KNUST School of Business students, backed by Supabase and a live admin analytics console.
+- [kova](https://garailabs.tech/projects/kova): Cross-platform mobile prototype (Android & iOS) built with Expo React Native plus custom Kotlin and Swift native modules to import and transfer saved TikTok stickers directly into WhatsApp using on-device ML Kit / Apple Vision cutouts.
+
+## Capabilities
+
+- Interface Design (Web & Mobile UI, typography, brand systems, interactive prototypes)
+- Full-Stack Web Engineering (React 19, Vite, Next.js 16, TypeScript, Tailwind CSS, Supabase, Clerk)
+- Native Mobile Engineering (Expo React Native, custom Kotlin Android & Swift iOS modules)
+- AI-Assisted Rapid Product Shipping (Concept to live release)
+
+## Sitemap
+
+- https://garailabs.tech/sitemap.xml

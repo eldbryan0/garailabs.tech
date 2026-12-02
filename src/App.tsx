@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { TopBar } from './components/TopBar';
 import { CanvaMainHero } from './components/CanvaMainHero';
 import { OpeningMosaicHero } from './components/OpeningMosaicHero';
@@ -6,12 +6,14 @@ import { ProjectChapters } from './components/ProjectChapters';
 import { AboutSection } from './components/AboutSection';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { ClosingSection } from './components/ClosingSection';
-import { PROFILE, PROJECTS, type SectionId } from './data/portfolio';
+import { ProjectDetailPage } from './components/ProjectDetailPage';
+import { PROJECTS, type SectionId } from './data/portfolio';
+import { getRouteSeoMeta } from './lib/seo';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
-const ProjectDetailPage = lazy(() =>
-  import('./components/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })),
-);
+interface AppProps {
+  initialSlug?: string | null;
+}
 
 function getProjectSlugFromLocation(): string | null {
   if (typeof window === 'undefined') return null;
@@ -21,8 +23,10 @@ function getProjectSlugFromLocation(): string | null {
   return PROJECTS.some((p) => p.slug === slug) ? slug : null;
 }
 
-export function App() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(() => getProjectSlugFromLocation());
+export function App({ initialSlug }: AppProps = {}) {
+  const [activeSlug, setActiveSlug] = useState<string | null>(() =>
+    initialSlug !== undefined ? initialSlug : getProjectSlugFromLocation(),
+  );
   const [showTopBar, setShowTopBar] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>('about');
 
@@ -52,31 +56,38 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const title = activeProject
-      ? `${activeProject.title} — ${PROFILE.fullName} | Gar AI Labs`
-      : `${PROFILE.fullName} — Product Designer & AI Builder | Gar AI Labs`;
-    const description = activeProject
-      ? `${activeProject.title}: ${activeProject.shortLine}`
-      : 'Portfolio of Ewoke Lenny Bryan (garailabs.tech) — KNUST Finance student designing and shipping web and mobile products with AI: CampusMarket, KSBSA Quiz Portal, and kova.';
-    const canonicalUrl = activeProject
-      ? `https://garailabs.tech/projects/${activeProject.slug}`
-      : 'https://garailabs.tech/';
-
-    document.title = title;
+    const seo = getRouteSeoMeta(activeProject);
+    document.title = seo.title;
 
     const setMeta = (selector: string, content: string) => {
       const el = document.querySelector<HTMLMetaElement>(selector);
       if (el) el.setAttribute('content', content);
     };
-    setMeta('meta[name="description"]', description);
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', description);
-    setMeta('meta[property="og:url"]', canonicalUrl);
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', description);
+
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[name="keywords"]', seo.keywords);
+    setMeta('meta[name="robots"]', seo.robots);
+    setMeta('meta[property="og:type"]', seo.ogType);
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', seo.canonical);
+    setMeta('meta[property="og:image"]', seo.ogImage);
+    setMeta('meta[property="og:image:type"]', seo.ogImageType);
+    setMeta('meta[property="og:image:width"]', String(seo.ogImageWidth));
+    setMeta('meta[property="og:image:height"]', String(seo.ogImageHeight));
+    setMeta('meta[property="og:image:alt"]', seo.ogImageAlt);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+    setMeta('meta[name="twitter:image"]', seo.ogImage);
+    setMeta('meta[name="twitter:image:alt"]', seo.ogImageAlt);
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', canonicalUrl);
+    if (canonical) canonical.setAttribute('href', seo.canonical);
+
+    const jsonLdEl = document.getElementById('structured-data');
+    if (jsonLdEl) {
+      jsonLdEl.textContent = JSON.stringify(seo.jsonLd);
+    }
   }, [activeProject]);
 
   const navigateToProject = useCallback((slug: string) => {
@@ -196,13 +207,11 @@ export function App() {
 
   if (activeProject) {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-white" aria-busy="true" />}>
-        <ProjectDetailPage
-          project={activeProject}
-          onNavigateHome={navigateHome}
-          onSelectProject={navigateToProject}
-        />
-      </Suspense>
+      <ProjectDetailPage
+        project={activeProject}
+        onNavigateHome={navigateHome}
+        onSelectProject={navigateToProject}
+      />
     );
   }
 
