@@ -220,6 +220,7 @@ export function getHomeSeoMeta(lastModified?: string): RouteSeoMeta {
         getPersonSchema(),
         getWebsiteSchema(),
         profilePage,
+        ...PROJECTS.map((project) => getSoftwareSchema(project, 'software')),
         {
           '@type': 'ItemList',
           '@id': `${SITE_URL}/#projects`,
@@ -228,9 +229,7 @@ export function getHomeSeoMeta(lastModified?: string): RouteSeoMeta {
           itemListElement: PROJECTS.map((project, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            name: project.title,
             url: `${SITE_URL}/projects/${project.slug}`,
-            item: getSoftwareSchema(project, 'software'),
           })),
         },
         {
