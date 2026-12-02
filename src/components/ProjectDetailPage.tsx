@@ -4,6 +4,7 @@ import { KOVA_MASCOTS, PROJECTS, type ProjectItem } from '../data/portfolio';
 import { ClosingSection } from './ClosingSection';
 import { PointerTraceField } from './PointerTraceField';
 import { ScrollTypewriterStatement } from './ScrollTypewriterStatement';
+import { LazyVideo } from './LazyVideo';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface ProjectDetailPageProps {
@@ -73,7 +74,7 @@ function BrandHeroMark({ slug }: { slug: string }) {
     return (
       <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center overflow-hidden rounded-[14px] border border-black/[0.08] bg-[#660000] shadow-[var(--shadow-ambient-sm)] sm:h-12 sm:w-12">
         <img
-          src="/media/tiles/cm-splash.png"
+          src="/media/tiles/cm-splash.webp"
           alt="CampusMarket emblem"
           className="h-full w-full scale-[2.45] object-cover object-center"
         />
@@ -85,7 +86,7 @@ function BrandHeroMark({ slug }: { slug: string }) {
     return (
       <div className="mx-auto mb-5 flex items-center justify-center">
         <img
-          src="/media/ksbsa-logo.png"
+          src="/media/ksbsa-logo.webp"
           alt="KNUST School of Business crest"
           className="h-8 w-auto object-contain sm:h-10"
         />
@@ -96,7 +97,7 @@ function BrandHeroMark({ slug }: { slug: string }) {
   return (
     <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center overflow-hidden rounded-[15px] border border-black/[0.08] bg-white shadow-[var(--shadow-ambient-sm)] sm:h-14 sm:w-14">
       <img
-        src="/media/kova-app-icon.png"
+        src="/media/kova-app-icon.webp"
         alt="kova app icon"
         className="h-full w-full object-contain"
       />
@@ -507,7 +508,7 @@ export function ProjectDetailPage({
                   <div className="grid grid-cols-2 items-end gap-6 sm:grid-cols-5">
                     <div className="col-span-2 flex flex-col items-center sm:col-span-1">
                       <img
-                        src="/media/kova-app-icon.png"
+                        src="/media/kova-app-icon.webp"
                         alt="kova app launcher icon"
                         loading="lazy"
                         className="h-24 w-24 object-contain sm:h-28 sm:w-28"
@@ -553,15 +554,10 @@ export function ProjectDetailPage({
                   >
                     <div className="overflow-hidden rounded-[24px] border border-black/[0.08] bg-white">
                       {item.mediaType === 'video' ? (
-                        <video
+                        <LazyVideo
                           src={item.src}
                           poster={item.poster}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                          aria-label={item.alt}
+                          ariaLabel={item.alt}
                           className="aspect-[9/20] w-full bg-white object-cover object-top"
                         />
                       ) : (
@@ -569,6 +565,7 @@ export function ProjectDetailPage({
                           src={item.src}
                           alt={item.alt}
                           loading="lazy"
+                          decoding="async"
                           className="aspect-[9/20] w-full bg-white object-cover object-top"
                         />
                       )}

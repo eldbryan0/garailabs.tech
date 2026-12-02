@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { TopBar } from './components/TopBar';
 import { CanvaMainHero } from './components/CanvaMainHero';
 import { OpeningMosaicHero } from './components/OpeningMosaicHero';
@@ -6,9 +6,12 @@ import { ProjectChapters } from './components/ProjectChapters';
 import { AboutSection } from './components/AboutSection';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { ClosingSection } from './components/ClosingSection';
-import { ProjectDetailPage } from './components/ProjectDetailPage';
 import { PROFILE, PROJECTS, type SectionId } from './data/portfolio';
 import { useScrollReveal } from './hooks/useScrollReveal';
+
+const ProjectDetailPage = lazy(() =>
+  import('./components/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })),
+);
 
 function getProjectSlugFromLocation(): string | null {
   if (typeof window === 'undefined') return null;
@@ -49,9 +52,31 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = activeProject
-      ? `${activeProject.title} — ${PROFILE.fullName}`
-      : `${PROFILE.fullName} — Portfolio`;
+    const title = activeProject
+      ? `${activeProject.title} — ${PROFILE.fullName} | Gar AI Labs`
+      : `${PROFILE.fullName} — Product Designer & AI Builder | Gar AI Labs`;
+    const description = activeProject
+      ? `${activeProject.title}: ${activeProject.shortLine}`
+      : 'Portfolio of Ewoke Lenny Bryan (garailabs.tech) — KNUST Finance student designing and shipping web and mobile products with AI: CampusMarket, KSBSA Quiz Portal, and kova.';
+    const canonicalUrl = activeProject
+      ? `https://garailabs.tech/projects/${activeProject.slug}`
+      : 'https://garailabs.tech/';
+
+    document.title = title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', canonicalUrl);
   }, [activeProject]);
 
   const navigateToProject = useCallback((slug: string) => {
@@ -171,11 +196,13 @@ export function App() {
 
   if (activeProject) {
     return (
-      <ProjectDetailPage
-        project={activeProject}
-        onNavigateHome={navigateHome}
-        onSelectProject={navigateToProject}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-white" aria-busy="true" />}>
+        <ProjectDetailPage
+          project={activeProject}
+          onNavigateHome={navigateHome}
+          onSelectProject={navigateToProject}
+        />
+      </Suspense>
     );
   }
 

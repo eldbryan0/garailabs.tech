@@ -1,5 +1,38 @@
 @import "tailwindcss";
 
+/* Self-hosted subsetted Latin WOFF2 fonts — zero Google Fonts round-trips */
+@font-face {
+  font-family: "Audiowide";
+  src: url("/fonts/audiowide.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-900.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-800.woff2") format("woff2");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;

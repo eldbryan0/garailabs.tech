@@ -33,7 +33,7 @@ function GmailIcon() {
 function WhatsAppLogo() {
   return (
     <img
-      src="/media/whatsapp-logo.png"
+      src="/media/whatsapp-logo.webp"
       alt=""
       aria-hidden="true"
       width={22}
@@ -150,7 +150,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
           <div className="flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-5 text-white sm:flex-row sm:items-center">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-white/75 sm:text-sm">
               <img
-                src="/media/gar-logo.png"
+                src="/media/gar-logo.webp"
                 alt="Gar AI mark"
                 width={20}
                 height={20}

@@ -17,7 +17,7 @@ export const AboutSection = forwardRef<HTMLElement, object>(function AboutSectio
       />
 
       <img
-        src="/media/gar-logo.png"
+        src="/media/gar-logo.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"

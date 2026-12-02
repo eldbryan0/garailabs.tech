@@ -36,7 +36,7 @@ export function TopBar({ visible, activeSection }: TopBarProps) {
         >
           <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-white sm:h-8 sm:w-8">
             <img
-              src="/media/gar-logo.png"
+              src="/media/gar-logo.webp"
               alt=""
               aria-hidden="true"
               width={18}

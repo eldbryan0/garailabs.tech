@@ -7,18 +7,135 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#ffffff" />
-    <title>Ewoke Lenny Bryan — Student Developer &amp; Product Designer</title>
+
+    <!-- Primary SEO Metadata -->
+    <title>Ewoke Lenny Bryan — Product Designer &amp; AI Builder | Gar AI Labs</title>
     <meta
       name="description"
-      content="Portfolio of Ewoke Lenny Bryan (garailabs.tech) — KNUST Finance student building web and mobile products with AI: Campus Exchange, KSBSA Exam Portal, and kova."
+      content="Portfolio of Ewoke Lenny Bryan (garailabs.tech) — KNUST Finance student designing and shipping web and mobile products with AI: CampusMarket, KSBSA Quiz Portal, and kova."
     />
-    <link rel="icon" type="image/png" href="/media/gar-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta
+      name="keywords"
+      content="Ewoke Lenny Bryan, Gar AI Labs, garailabs.tech, CampusMarket, KSBSA Quiz Portal, kova, KNUST developer, Ghana product designer, web developer, mobile app builder, AI products"
+    />
+    <meta name="author" content="Ewoke Lenny Bryan" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://garailabs.tech/" />
+
+    <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gar AI Labs" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://garailabs.tech/" />
+    <meta property="og:title" content="Ewoke Lenny Bryan — Product Designer &amp; AI Builder | Gar AI Labs" />
+    <meta
+      property="og:description"
+      content="KNUST Finance student designing and shipping live web and mobile products with AI — CampusMarket, KSBSA Quiz Portal, and kova."
+    />
+    <meta property="og:image" content="https://garailabs.tech/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ewoke Lenny Bryan — Gar AI Labs Portfolio" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@el_dbryan" />
+    <meta name="twitter:title" content="Ewoke Lenny Bryan — Product Designer &amp; AI Builder | Gar AI Labs" />
+    <meta
+      name="twitter:description"
+      content="KNUST Finance student designing and shipping live web and mobile products with AI — CampusMarket, KSBSA Quiz Portal, and kova."
+    />
+    <meta name="twitter:image" content="https://garailabs.tech/og-image.png" />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Preload Critical Above-the-Fold Hero Assets (Zero External Font Round-Trips) -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/audiowide.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-var.woff2" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,700..900&family=Audiowide&family=Barlow+Condensed:wght@700;800&family=Geist:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/media/founder-cutout.webp"
+      fetchpriority="high"
     />
+
+    <!-- Structured Data (JSON-LD for Google Rich Discovery & Entity Graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://garailabs.tech/#person",
+            "name": "Ewoke Lenny Bryan",
+            "alternateName": ["Gar AI Labs", "GARAILABS", "el_dbryan"],
+            "url": "https://garailabs.tech/",
+            "image": "https://garailabs.tech/og-image.png",
+            "jobTitle": "Product Designer & Web/Mobile Builder",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Kwame Nkrumah University of Science and Technology (KNUST)"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kumasi & Obuasi",
+              "addressCountry": "GH"
+            },
+            "email": "mailto:garailabs@gmail.com",
+            "sameAs": [
+              "https://github.com/dbryan-tech",
+              "https://www.linkedin.com/in/ewoke-lenny-bryan",
+              "https://x.com/el_dbryan"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://garailabs.tech/#website",
+            "url": "https://garailabs.tech/",
+            "name": "Gar AI Labs — Ewoke Lenny Bryan",
+            "description": "Portfolio of Ewoke Lenny Bryan featuring CampusMarket, KSBSA Quiz Portal, and kova.",
+            "publisher": { "@id": "https://garailabs.tech/#person" }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Selected Products by Ewoke Lenny Bryan",
+            "itemListElement": [
+              {
+                "@type": "SoftwareApplication",
+                "position": 1,
+                "name": "CampusMarket",
+                "applicationCategory": "ShoppingApplication",
+                "operatingSystem": "Web, Android",
+                "url": "https://knust.vercel.app",
+                "creator": { "@id": "https://garailabs.tech/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "position": 2,
+                "name": "KSBSA Quiz Portal",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Web",
+                "url": "https://ksbsa.vercel.app",
+                "creator": { "@id": "https://garailabs.tech/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "position": 3,
+                "name": "kova",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android, iOS",
+                "url": "https://garailabs.tech/projects/kova",
+                "creator": { "@id": "https://garailabs.tech/#person" }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

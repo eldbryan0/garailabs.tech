@@ -82,7 +82,7 @@ export const CanvaMainHero = forwardRef<HTMLElement, object>(function CanvaMainH
           className="absolute top-[calc(0.55rem+env(safe-area-inset-top,0px))] left-1/2 -translate-x-1/2 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:top-[1.2svh]"
         >
           <img
-            src="/media/gar-logo.png"
+            src="/media/gar-logo.webp"
             alt="Gar AI Labs logo"
             width={96}
             height={96}
@@ -183,7 +183,7 @@ export const CanvaMainHero = forwardRef<HTMLElement, object>(function CanvaMainH
       {/* HD Transparent Monochrome Portrait — fills lower mobile frame heroically without shrinking to landscape width */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center overflow-hidden">
         <img
-          src="/media/founder-cutout.png"
+          src="/media/founder-cutout.webp"
           alt="Ewoke Lenny Bryan monochrome portrait"
           width={944}
           height={752}

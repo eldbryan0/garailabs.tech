@@ -1,65 +1,66 @@
 import { forwardRef, type CSSProperties } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { PointerTraceField } from './PointerTraceField';
+import { LazyVideo } from './LazyVideo';
 
 type MosaicCell =
   | { kind: 'photo'; src: string; objectPosition?: string }
   | { kind: 'video'; src: string; poster: string; objectPosition?: string };
 
 const COL_1: MosaicCell[] = [
-  { kind: 'photo', src: '/media/tiles/cm-splash.png', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/tiles/cm-splash.webp', objectPosition: 'object-center' },
   {
     kind: 'video',
     src: '/media/cm/m00-home-scroll.mp4',
-    poster: '/media/cm/m01-home.png',
+    poster: '/media/cm/m01-home.webp',
     objectPosition: 'object-top',
   },
-  { kind: 'photo', src: '/media/m/kova2.png', objectPosition: 'object-center' },
-  { kind: 'photo', src: '/media/tiles/cm-welcome.png', objectPosition: 'object-center' },
-  { kind: 'photo', src: '/media/m/ksb1.jpg', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/cm/m12-account.png', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/m/kova2.webp', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/tiles/cm-welcome.webp', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/m/ksb1.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/cm/m12-account.webp', objectPosition: 'object-top' },
 ];
 
 const COL_2: MosaicCell[] = [
-  { kind: 'photo', src: '/media/tiles/cm-hostel-pick.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/m/kova1.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/m/ksb4.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/tiles/cm-all-set.png', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/tiles/cm-hostel-pick.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/m/kova1.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/m/ksb4.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-all-set.webp', objectPosition: 'object-center' },
   {
     kind: 'video',
     src: '/media/cm/mobile1.mp4',
-    poster: '/media/cm/m01-home.png',
+    poster: '/media/cm/m01-home.webp',
     objectPosition: 'object-top',
   },
-  { kind: 'photo', src: '/media/m/ksb2.png', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/m/ksb2.webp', objectPosition: 'object-center' },
 ];
 
 const COL_3: MosaicCell[] = [
-  { kind: 'photo', src: '/media/tiles/cm-sal-hostel.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/cm/m01-home.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/m/ksb3.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/tiles/cm-electronics.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/tiles/cm-food-detail.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/tiles/cm-src-notice.png', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-sal-hostel.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/cm/m01-home.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/m/ksb3.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-electronics.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-food-detail.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-src-notice.webp', objectPosition: 'object-top' },
 ];
 
 const COL_EXTRA: MosaicCell[] = [
   {
     kind: 'video',
     src: '/media/tiles/cm-recording.mp4',
-    poster: '/media/tiles/cm-welcome.png',
+    poster: '/media/tiles/cm-welcome.webp',
     objectPosition: 'object-top',
   },
-  { kind: 'photo', src: '/media/m/ksb2.png', objectPosition: 'object-center' },
-  { kind: 'photo', src: '/media/m/kova1.png', objectPosition: 'object-top' },
-  { kind: 'photo', src: '/media/tiles/cm-splash.png', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/m/ksb2.webp', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/m/kova1.webp', objectPosition: 'object-top' },
+  { kind: 'photo', src: '/media/tiles/cm-splash.webp', objectPosition: 'object-center' },
   {
     kind: 'video',
     src: '/media/cm/m00-home-scroll.mp4',
-    poster: '/media/cm/m01-home.png',
+    poster: '/media/cm/m01-home.webp',
     objectPosition: 'object-top',
   },
-  { kind: 'photo', src: '/media/m/kova2.png', objectPosition: 'object-center' },
+  { kind: 'photo', src: '/media/m/kova2.webp', objectPosition: 'object-center' },
 ];
 
 const HEADLINE_LINES = ['PRODUCTS', 'DESIGNED', '& SHIPPED', 'WITH AI'] as const;
@@ -74,15 +75,10 @@ function MosaicTile({ cell, compact }: { cell: MosaicCell; compact?: boolean }) 
       <div
         className={`relative w-full shrink-0 overflow-hidden border border-black/[0.06] bg-white ${sizeClass}`}
       >
-        <video
+        <LazyVideo
           src={cell.src}
           poster={cell.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
+          ariaHidden={true}
           className={`pointer-events-none h-full w-full object-cover ${cell.objectPosition ?? 'object-center'}`}
         />
       </div>
@@ -97,6 +93,7 @@ function MosaicTile({ cell, compact }: { cell: MosaicCell; compact?: boolean }) 
         src={cell.src}
         alt=""
         aria-hidden="true"
+        loading="lazy"
         decoding="async"
         draggable={false}
         className={`h-full w-full object-cover ${cell.objectPosition ?? 'object-center'}`}

@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { PROJECTS } from '../data/portfolio';
 import { PointerTraceField } from './PointerTraceField';
+import { LazyVideo } from './LazyVideo';
 
 interface ProjectShowcaseProps {
   onOpenProject: (slug: string) => void;
@@ -32,7 +33,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
     id: 'slide-cm-mobile-scroll',
     mediaType: 'video',
     src: '/media/cm/m00-home-scroll.mp4',
-    poster: '/media/cm/m01-home.png',
+    poster: '/media/cm/m01-home.webp',
     alt: 'Campus Exchange mobile home feed scroll capture',
     projectId: 'campus-exchange',
     frameIndex: 8,
@@ -40,7 +41,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-kova-home',
-    src: '/media/m/kova1.png',
+    src: '/media/m/kova1.webp',
     alt: 'kova mobile home feed with WhatsApp sticker packs',
     projectId: 'kova',
     frameIndex: 3,
@@ -48,7 +49,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-welcome-m',
-    src: '/media/tiles/cm-welcome.png',
+    src: '/media/tiles/cm-welcome.webp',
     alt: 'Campus Exchange Android welcome onboarding screen',
     projectId: 'campus-exchange',
     frameIndex: 1,
@@ -56,7 +57,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-ksbsa-mobile-hero',
-    src: '/media/m/ksb1.jpg',
+    src: '/media/m/ksb1.webp',
     alt: 'KSBSA Exam Portal mobile Safari hero view',
     projectId: 'ksbsa-exam-portal',
     frameIndex: 3,
@@ -64,7 +65,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-electronics',
-    src: '/media/tiles/cm-electronics.png',
+    src: '/media/tiles/cm-electronics.webp',
     alt: 'Campus Exchange Android electronics listings grid',
     projectId: 'campus-exchange',
     frameIndex: 9,
@@ -72,7 +73,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-kova-splash',
-    src: '/media/m/kova2.png',
+    src: '/media/m/kova2.webp',
     alt: 'kova yellow mobile splash screen with 3D mascot',
     projectId: 'kova',
     frameIndex: 4,
@@ -82,7 +83,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
     id: 'slide-cm-recording',
     mediaType: 'video',
     src: '/media/tiles/cm-recording.mp4',
-    poster: '/media/tiles/cm-welcome.png',
+    poster: '/media/tiles/cm-welcome.webp',
     alt: 'Campus Exchange live Android app recording',
     projectId: 'campus-exchange',
     frameIndex: 8,
@@ -90,7 +91,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-ksbsa-mobile-exam',
-    src: '/media/m/ksb4.png',
+    src: '/media/m/ksb4.webp',
     alt: 'KSBSA mobile timed exam question interface',
     projectId: 'ksbsa-exam-portal',
     frameIndex: 5,
@@ -98,7 +99,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-sal-hostel',
-    src: '/media/tiles/cm-sal-hostel.png',
+    src: '/media/tiles/cm-sal-hostel.webp',
     alt: 'Sal Hostel mobile detail page with viewing request button',
     projectId: 'campus-exchange',
     frameIndex: 10,
@@ -106,7 +107,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-mobile-home',
-    src: '/media/cm/m01-home.png',
+    src: '/media/cm/m01-home.webp',
     alt: 'Campus Exchange Android home screen with categories',
     projectId: 'campus-exchange',
     frameIndex: 8,
@@ -114,7 +115,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-ksbsa-mobile-closing',
-    src: '/media/m/ksb2.png',
+    src: '/media/m/ksb2.webp',
     alt: 'KSBSA mobile cobalt split closing layout',
     projectId: 'ksbsa-exam-portal',
     frameIndex: 6,
@@ -122,7 +123,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-food',
-    src: '/media/tiles/cm-food-detail.png',
+    src: '/media/tiles/cm-food-detail.webp',
     alt: 'Campus Exchange Android campus meal listing detail screen',
     projectId: 'campus-exchange',
     frameIndex: 11,
@@ -132,7 +133,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
     id: 'slide-cm-mobile1',
     mediaType: 'video',
     src: '/media/cm/mobile1.mp4',
-    poster: '/media/cm/m12-account.png',
+    poster: '/media/cm/m12-account.webp',
     alt: 'Campus Exchange mobile app walkthrough capture',
     projectId: 'campus-exchange',
     frameIndex: 12,
@@ -140,7 +141,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-ksbsa-mobile-quizzes',
-    src: '/media/m/ksb3.png',
+    src: '/media/m/ksb3.webp',
     alt: 'KSBSA mobile Year 1 and Year 2 quizzes directory',
     projectId: 'ksbsa-exam-portal',
     frameIndex: 4,
@@ -148,7 +149,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-splash',
-    src: '/media/tiles/cm-splash.png',
+    src: '/media/tiles/cm-splash.webp',
     alt: 'Campus Exchange burgundy Android splash screen',
     projectId: 'campus-exchange',
     frameIndex: 0,
@@ -156,7 +157,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-src',
-    src: '/media/tiles/cm-src-notice.png',
+    src: '/media/tiles/cm-src-notice.webp',
     alt: 'Campus Exchange mobile SRC Notice campus article',
     projectId: 'campus-exchange',
     frameIndex: 7,
@@ -164,7 +165,7 @@ const MARQUEE_SLIDES: MarqueeSlide[] = [
   },
   {
     id: 'slide-cm-account',
-    src: '/media/cm/m12-account.png',
+    src: '/media/cm/m12-account.webp',
     alt: 'Campus Exchange mobile seller profile screen',
     projectId: 'campus-exchange',
     frameIndex: 12,
@@ -405,15 +406,10 @@ export const ProjectShowcase = forwardRef<HTMLElement, ProjectShowcaseProps>(
                     className="h-80 w-60 flex-shrink-0 overflow-hidden rounded-2xl border border-black/[0.06] bg-white sm:h-[32rem] sm:w-80"
                   >
                     {slide.mediaType === 'video' ? (
-                      <video
+                      <LazyVideo
                         src={slide.src}
                         poster={slide.poster}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-hidden={isDuplicate || undefined}
+                        ariaHidden={isDuplicate || undefined}
                         className={`pointer-events-none h-full w-full object-cover ${slide.objectPosition}`}
                       />
                     ) : (
@@ -421,6 +417,7 @@ export const ProjectShowcase = forwardRef<HTMLElement, ProjectShowcaseProps>(
                         src={slide.src}
                         alt={isDuplicate ? '' : slide.alt}
                         aria-hidden={isDuplicate || undefined}
+                        loading="lazy"
                         decoding="async"
                         draggable={false}
                         className={`pointer-events-none h-full w-full object-cover ${slide.objectPosition}`}

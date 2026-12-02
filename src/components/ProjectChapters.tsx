@@ -20,17 +20,17 @@ const FEATURED_VISUALS: Record<
   { src: string; alt: string; imageClass: string }
 > = {
   'campus-market': {
-    src: '/media/cm-web/welcome.png',
+    src: '/media/cm-web/welcome.webp',
     alt: 'CampusMarket web Get Started screen — One campus, one marketplace',
     imageClass: 'aspect-[16/9] w-full bg-white object-contain object-center',
   },
   ksbsa: {
-    src: '/media/ksbsa-live-closing.png',
+    src: '/media/ksbsa-live-closing.webp',
     alt: 'KSBSA Quiz Portal 50/50 white-to-cobalt split web footer',
     imageClass: 'aspect-[16/9] w-full bg-white object-cover object-bottom',
   },
   kova: {
-    src: '/media/kova-brand-board.png',
+    src: '/media/kova-brand-board.webp',
     alt: 'kova visual brand board with mascot identity, yellow palette, and mobile mockups',
     imageClass: 'aspect-[16/9] w-full bg-white object-contain object-center p-3 sm:p-5',
   },
@@ -154,7 +154,7 @@ export const ProjectChapters = forwardRef<HTMLElement, ProjectChaptersProps>(
               >
                 <ProjectHeader
                   project={project}
-                  leadingIcon={project.slug === 'kova' ? '/media/kova-app-icon.png' : undefined}
+                  leadingIcon={project.slug === 'kova' ? '/media/kova-app-icon.webp' : undefined}
                   revealKind={revealKind}
                   onOpen={onOpenProject}
                 />
