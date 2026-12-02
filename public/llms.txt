@@ -6,7 +6,7 @@
 
 - Name: Ewoke Lenny Bryan
 - Brand / Studio: Gar AI Labs (GARAILABS)
-- Website: https://garailabs.tech/
+- Website: https://www.garailabs.tech/
 - Location: Kumasi & Obuasi, Ghana
 - University: Kwame Nkrumah University of Science and Technology (KNUST) — Finance
 - Email: garailabs@gmail.com
@@ -16,9 +16,9 @@
 
 ## Shipped & Active Products
 
-- [CampusMarket](https://garailabs.tech/projects/campus-market): Live student marketplace for KNUST Obuasi Campus (https://knust.vercel.app) with Web (Next.js 16) and Android (Expo React Native) apps featuring student listings, 24-hour in-person reservations, hostel discovery, campus news, and SRC organization pages.
-- [KSBSA Quiz Portal](https://garailabs.tech/projects/ksbsa): Live timed exam practice platform (https://ksbsa.vercel.app) built in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus for Level 100 and Level 200 KNUST School of Business students, backed by Supabase and a live admin analytics console.
-- [kova](https://garailabs.tech/projects/kova): Cross-platform mobile prototype (Android & iOS) built with Expo React Native plus custom Kotlin and Swift native modules to import and transfer saved TikTok stickers directly into WhatsApp using on-device ML Kit / Apple Vision cutouts.
+- [CampusMarket](https://www.garailabs.tech/projects/campus-market): Live student marketplace for KNUST Obuasi Campus (https://knust.vercel.app) with Web (Next.js 16) and Android (Expo React Native) apps featuring student listings, 24-hour in-person reservations, hostel discovery, campus news, and SRC organization pages.
+- [KSBSA Quiz Portal](https://www.garailabs.tech/projects/ksbsa): Live timed exam practice platform (https://ksbsa.vercel.app) built in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus for Level 100 and Level 200 KNUST School of Business students, backed by Supabase and a live admin analytics console.
+- [kova](https://www.garailabs.tech/projects/kova): Cross-platform mobile prototype (Android & iOS) built with Expo React Native plus custom Kotlin and Swift native modules to import and transfer saved TikTok stickers directly into WhatsApp using on-device ML Kit / Apple Vision cutouts.
 
 ## Capabilities
 
@@ -29,4 +29,4 @@
 
 ## Sitemap
 
-- https://garailabs.tech/sitemap.xml
+- https://www.garailabs.tech/sitemap.xml

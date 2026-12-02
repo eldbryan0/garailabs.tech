@@ -1,6 +1,6 @@
 import { FAQS, PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
 
-export const SITE_URL = 'https://garailabs.tech';
+export const SITE_URL = 'https://www.garailabs.tech';
 export const SITE_NAME = 'Gar AI Labs';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const DEFAULT_OG_WIDTH = 1200;

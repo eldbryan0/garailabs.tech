@@ -1,4 +1,4 @@
-const HOST = 'garailabs.tech';
+const HOST = 'www.garailabs.tech';
 const KEY = 'garailabs2026indexnow8f4c9a1e7b3d';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 

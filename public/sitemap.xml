@@ -4,210 +4,210 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://garailabs.tech/</loc>
+    <loc>https://www.garailabs.tech/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://garailabs.tech/og-image.png</image:loc>
+      <image:loc>https://www.garailabs.tech/og-image.png</image:loc>
       <image:title>Ewoke Lenny Bryan — Gar AI Labs Portfolio</image:title>
       <image:caption>Portfolio cover for Ewoke Lenny Bryan (Gar AI Labs)</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/founder-cutout.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/founder-cutout.webp</image:loc>
       <image:title>Ewoke Lenny Bryan portrait</image:title>
       <image:caption>Monochrome portrait of Ewoke Lenny Bryan, Product Designer &amp; AI Builder</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/welcome.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/welcome.webp</image:loc>
       <image:title>CampusMarket — KNUST Obuasi Student Marketplace</image:title>
       <image:caption>One-minute onboarding introducing item reservations, hostels, and campus events.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/ksbsa-live-closing.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/ksbsa-live-closing.webp</image:loc>
       <image:title>KSBSA Quiz Portal — KNUST Obuasi Timed Exam Platform</image:title>
       <image:caption>50/50 white-to-cobalt split footer with direct student support links at ksbsa.vercel.app.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/kova-brand-board.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/kova-brand-board.webp</image:loc>
       <image:title>kova — Cross-Platform Sticker Bridge Prototype</image:title>
       <image:caption>Full visual identity board—Kova Yellow (#FFC107), typography, mascot expressions, and app previews.</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://garailabs.tech/projects/campus-market</loc>
+    <loc>https://www.garailabs.tech/projects/campus-market</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/welcome.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/welcome.webp</image:loc>
       <image:title>CampusMarket — Welcome Onboarding</image:title>
       <image:caption>One-minute onboarding introducing item reservations, hostels, and campus events.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/storefront.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/storefront.webp</image:loc>
       <image:title>CampusMarket — Web Storefront</image:title>
       <image:caption>Live category browser and personalized campus feed at knust.vercel.app.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/about-you.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/about-you.webp</image:loc>
       <image:title>CampusMarket — Profile Setup</image:title>
       <image:caption>Quick student profile step collecting programme, year of study, and WhatsApp contact.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/hostel-pick.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/hostel-pick.webp</image:loc>
       <image:title>CampusMarket — Hostel Registry</image:title>
       <image:caption>Selecting your hostel surfaces nearby listings from your own hall or hostel first.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/trading-rules.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/trading-rules.webp</image:loc>
       <image:title>CampusMarket — Safe Trading Rules</image:title>
       <image:caption>Clear ground rules: no online payments, public exchange points, and traceable reports.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/listing-detail.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/listing-detail.webp</image:loc>
       <image:title>CampusMarket — Listing Detail</image:title>
       <image:caption>Dedicated listing page with direct Reserve Now, seller chat, and hostel pickup context.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/quick-view.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/quick-view.webp</image:loc>
       <image:title>CampusMarket — Quick View</image:title>
       <image:caption>In-feed quick-view dialog so students can inspect items and reserve without losing scroll position.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/seller-profile.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/seller-profile.webp</image:loc>
       <image:title>CampusMarket — Student Storefront</image:title>
       <image:caption>Public seller profile grouping active listings, campus articles, and organizations.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/src-org.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/src-org.webp</image:loc>
       <image:title>CampusMarket — Campus Organizations</image:title>
       <image:caption>Official organization pages for KNUST SRC announcements, events, and student notices.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm-web/news-article.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm-web/news-article.webp</image:loc>
       <image:title>CampusMarket — Campus News</image:title>
       <image:caption>Campus newsroom publishing verified scholarship updates and SRC announcements.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm/m01-home.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm/m01-home.webp</image:loc>
       <image:title>CampusMarket — Live Feed Scroll</image:title>
       <image:caption>Live scrolling capture of the Android marketplace feed.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-welcome.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-welcome.webp</image:loc>
       <image:title>CampusMarket — App Walkthrough</image:title>
       <image:caption>End-to-end Android flow recording from launch to browsing.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/cm/m12-account.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/cm/m12-account.webp</image:loc>
       <image:title>CampusMarket — Navigation Capture</image:title>
       <image:caption>Switching between campus categories, listings, and profile tabs.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-splash.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-splash.webp</image:loc>
       <image:title>CampusMarket — App Launch</image:title>
       <image:caption>Native burgundy launch screen.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-hostel-pick.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-hostel-pick.webp</image:loc>
       <image:title>CampusMarket — Hostel Picker</image:title>
       <image:caption>One-tap hostel registry selector.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-all-set.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-all-set.webp</image:loc>
       <image:title>CampusMarket — Onboarding Complete</image:title>
       <image:caption>Final setup confirmation.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-electronics.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-electronics.webp</image:loc>
       <image:title>CampusMarket — Electronics Grid</image:title>
       <image:caption>Category browsing with Reserve buttons.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-sal-hostel.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-sal-hostel.webp</image:loc>
       <image:title>CampusMarket — Hostel Discovery</image:title>
       <image:caption>Hostel rates, campus distance, and viewing requests.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-food-detail.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-food-detail.webp</image:loc>
       <image:title>CampusMarket — Campus Meals</image:title>
       <image:caption>Food listing detail with hostel badge and seller verification.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/tiles/cm-src-notice.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/tiles/cm-src-notice.webp</image:loc>
       <image:title>CampusMarket — SRC Notices</image:title>
       <image:caption>Campus health and SRC updates on mobile.</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://garailabs.tech/projects/ksbsa</loc>
+    <loc>https://www.garailabs.tech/projects/ksbsa</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://garailabs.tech/media/ksbsa-live-closing.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/ksbsa-live-closing.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Split Closing Stage</image:title>
       <image:caption>50/50 white-to-cobalt split footer with direct student support links at ksbsa.vercel.app.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/ksbsa-admin.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/ksbsa-admin.webp</image:loc>
       <image:title>KSBSA Quiz Portal — KSBSA Admin Dashboard</image:title>
       <image:caption>Admin console for monitoring submissions, scores, integrity flags, attempt resets, and CSV exports.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/ksbsa-live-hero.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/ksbsa-live-hero.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Portal Hero</image:title>
       <image:caption>Live homepage commissioned for the Office of the 6th KSBSA Vice President.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/ksbsa-live-quizzes.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/ksbsa-live-quizzes.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Year 1 &amp; Year 2 Directory</image:title>
       <image:caption>Segmented Year 1 and Year 2 course switcher with question counts and timed durations.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/ksb1.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/ksb1.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Mobile Hero</image:title>
       <image:caption>Mobile hero layout at ksbsa.vercel.app.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/ksb3.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/ksb3.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Mobile Quizzes</image:title>
       <image:caption>Course directory showing submitted, expired, and open quiz states.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/ksb4.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/ksb4.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Timed Exam View</image:title>
       <image:caption>Active exam question view with persistent countdown timer and navigation.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/ksb2.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/ksb2.webp</image:loc>
       <image:title>KSBSA Quiz Portal — Mobile Closing</image:title>
       <image:caption>Mobile cobalt split footer with WhatsApp and Gmail support.</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://garailabs.tech/projects/kova</loc>
+    <loc>https://www.garailabs.tech/projects/kova</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://garailabs.tech/media/kova-brand-board.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/kova-brand-board.webp</image:loc>
       <image:title>kova — Brand System Board</image:title>
       <image:caption>Full visual identity board—Kova Yellow (#FFC107), typography, mascot expressions, and app previews.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/kova-palette.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/kova-palette.webp</image:loc>
       <image:title>kova — Color Specification</image:title>
       <image:caption>Clean pure-white app surfaces keeping yellow and orange reserved for key actions.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/kova2.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/kova2.webp</image:loc>
       <image:title>kova — Launch Screen</image:title>
       <image:caption>Native Kova Yellow launch screen.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://garailabs.tech/media/m/kova1.webp</image:loc>
+      <image:loc>https://www.garailabs.tech/media/m/kova1.webp</image:loc>
       <image:title>kova — Sticker Pack Feed</image:title>
       <image:caption>Live pack library showing static and animated packs ready to add to WhatsApp.</image:caption>
     </image:image>

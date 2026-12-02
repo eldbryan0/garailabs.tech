@@ -6,7 +6,7 @@ const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const SSR_DIR = path.join(ROOT_DIR, '.ssr-dist');
-const SITE_URL = 'https://garailabs.tech';
+const SITE_URL = 'https://www.garailabs.tech';
 
 function escapeHtml(value) {
   return String(value)
