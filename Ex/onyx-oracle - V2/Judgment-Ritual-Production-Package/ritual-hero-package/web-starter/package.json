@@ -1,7 +1,0 @@
-{
-  "name": "judgment-ritual-hero",
-  "private": true,
-  "scripts": {"dev":"next dev","build":"next build","start":"next start"},
-  "dependencies": {"@gsap/react":"latest","gsap":"latest","lenis":"latest","next":"latest","react":"latest","react-dom":"latest"},
-  "devDependencies": {"@types/node":"latest","@types/react":"latest","typescript":"latest"}
-}

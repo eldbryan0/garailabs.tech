@@ -1,23 +1,23 @@
-# Gar AI Labs
+# Ewoke Lenny Bryan — Portfolio (`portfolio-v2`)
 
-Private company website for Gar AI Labs — cream editorial hero, blurred dragon
-background, multi-section layout, dark footer with social icons.
+Standalone Vite + React + TypeScript + Tailwind CSS v4 personal portfolio for **Ewoke Lenny Bryan** (`garailabs.tech`), built in its own isolated folder while preserving all previous site files in the repository root as backup.
 
-Stack: Next.js 15 (App Router) · React 19 · TypeScript · GSAP · plain CSS.
+## Run Locally
 
-## Local dev
 ```bash
+cd portfolio-v2
 npm install
-npm run dev      # http://localhost:3000
-# or
-npm run build && npm run start
+npm run dev
 ```
 
-## Assets
-- `public/dragon-bg.mp4` — blurred dragon fly-by used behind the hero blur.
-  Replace with a higher-res 1080p clip any time; the hero picks it up automatically.
-- `public/gar-logo.png` — brand logo.
+## Production Build
 
-## Deploy
-Built for Vercel. Connect the repo at vercel.com → New Project → import
-`dbryan-tech/garailabs.tech`. Domain: garailabs.tech.
+```bash
+cd portfolio-v2
+npm run build
+npm run preview
+```
+
+## Deploying to Vercel
+
+In your Vercel project settings for `garailabs.tech`, set **Root Directory** to `portfolio-v2` (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`). All previous root files remain untouched as backup.

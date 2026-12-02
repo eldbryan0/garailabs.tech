@@ -1,26 +1,6 @@
-# dependencies
 node_modules
-**/node_modules
-/.pnp
-.pnp.js
-
-# next.js
-.next/
-**/.next
-/out/
-/build
-
-# misc
-.DS_Store
-*.pem
-npm-debug.log*
-.env*.local
+dist
 .vercel
-
-# typescript
+.DS_Store
+*.local
 *.tsbuildinfo
-next-env.d.ts
-
-# temp & agent caches
-.hermes/
-
