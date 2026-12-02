@@ -1,12 +1,13 @@
 # Gar AI Labs — Ewoke Lenny Bryan
 
-> Official portfolio of Ewoke Lenny Bryan (Gar AI Labs, garailabs.tech), a Finance student at Kwame Nkrumah University of Science and Technology (KNUST) in Ghana who designs and ships live web and mobile products with AI.
+> Official portfolio of Ewoke Lenny Bryan (Gar AI Labs, https://www.garailabs.tech), a KNUST Finance student, product designer, and AI web/mobile builder in Ghana shipping real campus and everyday software products.
 
 ## Identity & Contact
 
 - Name: Ewoke Lenny Bryan
 - Brand / Studio: Gar AI Labs (GARAILABS)
 - Website: https://www.garailabs.tech/
+- Role: Product Designer & AI Web/Mobile Builder
 - Location: Kumasi & Obuasi, Ghana
 - University: Kwame Nkrumah University of Science and Technology (KNUST) — Finance
 - Email: garailabs@gmail.com
@@ -26,6 +27,14 @@
 - Full-Stack Web Engineering (React 19, Vite, Next.js 16, TypeScript, Tailwind CSS, Supabase, Clerk)
 - Native Mobile Engineering (Expo React Native, custom Kotlin Android & Swift iOS modules)
 - AI-Assisted Rapid Product Shipping (Concept to live release)
+
+## Frequently Asked Questions
+
+- **Who is Ewoke Lenny Bryan?** Ewoke Lenny Bryan is a Finance student at Kwame Nkrumah University of Science and Technology (KNUST) in Ghana and the founder of Gar AI Labs. He designs and ships web and mobile software products using AI.
+- **What is Gar AI Labs?** Gar AI Labs (https://www.garailabs.tech) is Ewoke Lenny Bryan's independent product studio and portfolio featuring CampusMarket, KSBSA Quiz Portal, and kova.
+- **Who built CampusMarket for KNUST Obuasi?** CampusMarket (https://knust.vercel.app) was designed and developed by Ewoke Lenny Bryan (Gar AI Labs) for student sellers and buyers at KNUST Obuasi Campus.
+- **Who built the KSBSA Quiz Portal?** The KSBSA Quiz Portal (https://ksbsa.vercel.app) was built and is maintained by Ewoke Lenny Bryan (Gar AI Labs) in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus.
+- **What is kova?** kova is a cross-platform Android and iOS mobile app prototype by Ewoke Lenny Bryan that moves saved TikTok stickers into WhatsApp using offline on-device ML Kit and Apple Vision cutouts.
 
 ## Sitemap
 

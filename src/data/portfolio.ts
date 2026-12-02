@@ -15,6 +15,11 @@ export interface ProjectSpecRow {
   value: string;
 }
 
+export interface ProjectFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -32,6 +37,7 @@ export interface ProjectItem {
   shortLine: string;
   storyParagraphs: string[];
   specs: ProjectSpecRow[];
+  faqs: ProjectFaqItem[];
   stackSummary: string;
   heroVisual: ProjectMediaAsset;
   desktopScreens: ProjectMediaAsset[];
@@ -46,7 +52,7 @@ export const PROFILE = {
   headlineBio:
     'Finance student at KNUST. I use AI to design and ship web and mobile products for real campus and everyday use.',
   aboutBio:
-    'I study Finance at KNUST in Ghana and build web and mobile software on the side with AI. Finance trains you to respect real constraints; I carry that into fast, quiet interfaces.',
+    "I'm Ewoke Lenny Bryan, founder of Gar AI Labs. I study Finance at KNUST in Ghana and design and ship web and mobile software with AI. Finance trains you to respect real constraints; I carry that into fast, quiet interfaces.",
   location: 'Kumasi & Obuasi, Ghana',
   email: 'garailabs@gmail.com',
   whatsappDisplay: '050 934 3214',
@@ -85,6 +91,23 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Platforms', value: 'Next.js 16 Web App & Expo React Native Android App' },
       { label: 'Core Flows', value: 'Student listings, 24-hour holds, hostel discovery, campus news & SRC pages' },
       { label: 'Handoff Model', value: 'Zero online payments—buyers inspect and trade in person at campus exchange points' },
+    ],
+    faqs: [
+      {
+        question: 'Who built CampusMarket for KNUST Obuasi?',
+        answer:
+          'CampusMarket was designed and built by Ewoke Lenny Bryan (Gar AI Labs) as a dedicated Next.js 16 web app at knust.vercel.app alongside an Expo React Native Android app for KNUST Obuasi Campus students.',
+      },
+      {
+        question: 'How does buying and selling work on CampusMarket?',
+        answer:
+          'Students browse listings by category or hostel, place a 24-hour reservation, and meet in person at public campus exchange points to inspect and trade—with zero online checkout fees.',
+      },
+      {
+        question: 'What else can students find besides marketplace listings?',
+        answer:
+          'CampusMarket also includes a KNUST Obuasi hostel directory with viewing requests, a campus newsroom for scholarship and student updates, and official KNUST SRC organization pages.',
+      },
     ],
     stackSummary: 'Next.js 16 · Expo · React Native · Supabase · Clerk',
     heroVisual: {
@@ -285,6 +308,23 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Audience', value: 'Level 100 & Level 200 KNUST School of Business students' },
       { label: 'Exam Engine', value: 'Persistent wall-clock timers, Year 1 / Year 2 course directory, Supabase sync & score receipts' },
     ],
+    faqs: [
+      {
+        question: 'What is the KSBSA Quiz Portal?',
+        answer:
+          'The KSBSA Quiz Portal (ksbsa.vercel.app) is a live timed exam practice web app built by Ewoke Lenny Bryan (Gar AI Labs) in collaboration with the 6th KSBSA administration for Level 100 and Level 200 KNUST School of Business students at KNUST Obuasi.',
+      },
+      {
+        question: 'How do timed assessments work on the portal?',
+        answer:
+          'Quizzes are organized into Year 1 and Year 2 course directories and run on persistent wall-clock deadlines that simulate real exam conditions, with attempts and score receipts synced through Supabase.',
+      },
+      {
+        question: 'Does the KSBSA Quiz Portal have an admin dashboard?',
+        answer:
+          'Yes — administrators can track student submissions, average and highest scores, integrity flags, individual attempt resets, and one-click CSV exports from the KSBSA admin console.',
+      },
+    ],
     stackSummary: 'React 19 · Vite · Tailwind 4 · Supabase',
     heroVisual: {
       id: 'ksbsa-closing',
@@ -372,6 +412,23 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Native Modules', value: 'Custom Kotlin (Android) & Swift (iOS) Expo modules for WhatsApp sync' },
       { label: 'Processing', value: 'Offline ML Kit & Apple Vision cutouts + 512×512 WebP packing with zero gallery leaks' },
     ],
+    faqs: [
+      {
+        question: 'What is kova and what problem does it solve?',
+        answer:
+          'kova is a cross-platform mobile app prototype created by Ewoke Lenny Bryan (Gar AI Labs) to import and transfer saved stickers between platforms—starting with moving TikTok stickers directly into WhatsApp.',
+      },
+      {
+        question: 'How does kova process stickers without cloud costs or gallery clutter?',
+        answer:
+          'kova uses custom Kotlin (Android) and Swift (iOS) native Expo modules paired with offline Google ML Kit and Apple Vision subject cutouts to pack clean 512×512 static and animated WebP sticker packs directly on-device.',
+      },
+      {
+        question: 'Which platforms is kova being built for?',
+        answer:
+          'kova is currently an active prototype in development for both Android and iOS using Expo React Native with native WhatsApp sticker-pack integration.',
+      },
+    ],
     stackSummary: 'Expo · React Native · Kotlin · Swift · ML Kit',
     heroVisual: {
       id: 'kova-board',
@@ -443,6 +500,11 @@ export const CAPABILITIES = [
 ] as const;
 
 export const FAQS = [
+  {
+    question: 'Who is Ewoke Lenny Bryan and what is Gar AI Labs?',
+    answer:
+      'Ewoke Lenny Bryan is a KNUST Finance student, product designer, and AI web/mobile builder in Ghana. Gar AI Labs (www.garailabs.tech) is his studio and portfolio for shipped software including CampusMarket, KSBSA Quiz Portal, and kova.',
+  },
   {
     question: 'You study Finance, not Computer Science?',
     answer:

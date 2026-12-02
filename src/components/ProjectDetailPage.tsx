@@ -584,6 +584,42 @@ export function ProjectDetailPage({
           </div>
         </section>
 
+        {/* 4.5. Quiet Project Q&A (Matches Editorial Accordion on Homepage) */}
+        {project.faqs.length > 0 && (
+          <section
+            aria-labelledby={`faq-heading-${project.slug}`}
+            className="relative overflow-hidden border-t border-black/[0.08] bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-14"
+          >
+            <PointerTraceField />
+            <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-5" data-reveal="mask-up">
+                <h2
+                  id={`faq-heading-${project.slug}`}
+                  className="section-display-title"
+                  style={{ fontSize: 'clamp(1.65rem, 2.5vw, 2.3rem)' }}
+                >
+                  Quick Answers
+                </h2>
+                <p className="mt-3 max-w-[40ch] text-[14px] leading-[1.6] text-[#525252] sm:text-[15px]">
+                  Key details about {project.title}, how it works, and how it was built at Gar AI
+                  Labs.
+                </p>
+              </div>
+
+              <div className="editorial-accordion lg:col-span-7" data-reveal="rise-bloom">
+                {project.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p className="pb-3.5 pl-7 text-[14px] leading-[1.62] text-[#525252]">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* 5. Centered Next-Project Banner (Zoom-In Reveal + Trace) */}
         <section className="relative mt-12 overflow-hidden bg-white px-5 pb-16 sm:mt-16 sm:px-8 sm:pb-20 lg:px-14">
           <PointerTraceField />

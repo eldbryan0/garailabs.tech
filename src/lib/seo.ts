@@ -327,6 +327,22 @@ export function getProjectSeoMeta(project: ProjectItem, lastModified?: string): 
             },
           ],
         },
+        ...(project.faqs.length > 0
+          ? [
+              {
+                '@type': 'FAQPage',
+                '@id': `${canonical}#faq`,
+                mainEntity: project.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                  },
+                })),
+              },
+            ]
+          : []),
       ],
     },
   };
