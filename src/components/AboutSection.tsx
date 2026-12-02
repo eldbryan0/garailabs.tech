@@ -7,7 +7,7 @@ export const AboutSection = forwardRef<HTMLElement, object>(function AboutSectio
     <section
       ref={ref}
       aria-labelledby="about-heading"
-      className="relative flex scroll-mt-0 items-center overflow-hidden bg-white px-5 pt-14 pb-12 sm:px-8 sm:pt-[92px] sm:pb-14 lg:h-[100svh] lg:min-h-[100svh] lg:px-14 lg:pt-[86px] lg:pb-10"
+      className="relative flex scroll-mt-0 items-center overflow-hidden bg-white px-5 pt-[86px] pb-12 sm:px-8 sm:pt-[92px] sm:pb-14 lg:h-[100svh] lg:min-h-[100svh] lg:px-14 lg:pt-[86px] lg:pb-10"
     >
       <PointerTraceField />
 
