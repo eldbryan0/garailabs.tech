@@ -107,13 +107,14 @@ export const CanvaMainHero = forwardRef<HTMLElement, object>(function CanvaMainH
 
       {/* Edge-to-Edge Audiowide Wordmark */}
       <h1
-        className="pointer-events-none absolute right-0 left-0 top-[15svh] z-0 w-full select-none px-[3.2%] text-center font-normal uppercase leading-[0.94] tracking-[-0.012em] text-black sm:top-[16.5svh] sm:whitespace-nowrap"
-        style={{
-          fontFamily: '"Audiowide", "Geist", sans-serif',
-          fontSize: 'clamp(2.25rem, min(6.95vw, 12.2svh), 9.5rem)',
-        }}
+        className="pointer-events-none absolute right-0 left-0 top-[17svh] z-0 w-full select-none px-4 text-center text-[clamp(2.25rem,10.6vw,3.5rem)] font-normal uppercase leading-[0.96] tracking-[-0.015em] text-black sm:top-[16.5svh] sm:px-[3.2%] sm:whitespace-nowrap sm:text-[clamp(2.25rem,min(6.95vw,12.2svh),9.5rem)] sm:leading-[0.94]"
+        style={{ fontFamily: '"Audiowide", "Geist", sans-serif' }}
       >
-        {PROFILE.fullName}
+        <span className="sm:hidden">
+          <span className="block">EWOKE LENNY</span>
+          <span className="block">BRYAN</span>
+        </span>
+        <span className="hidden sm:inline">{PROFILE.fullName}</span>
       </h1>
 
       {/* Symmetrical Architectural Stepped Plinth Line Behind Portrait Shoulders */}
@@ -179,8 +180,8 @@ export const CanvaMainHero = forwardRef<HTMLElement, object>(function CanvaMainH
         </defs>
       </svg>
 
-      {/* HD Transparent Monochrome Portrait */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center">
+      {/* HD Transparent Monochrome Portrait — fills lower mobile frame heroically without shrinking to landscape width */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center overflow-hidden">
         <img
           src="/media/founder-cutout.png"
           alt="Ewoke Lenny Bryan monochrome portrait"
@@ -188,7 +189,7 @@ export const CanvaMainHero = forwardRef<HTMLElement, object>(function CanvaMainH
           height={752}
           fetchPriority="high"
           style={{ filter: 'url(#portrait-double-contour)' }}
-          className="h-[64svh] w-auto max-w-[96vw] select-none object-contain object-bottom sm:h-[76.5svh] sm:max-w-[78vw]"
+          className="h-[55svh] w-auto max-w-none select-none object-contain object-bottom sm:h-[76.5svh] sm:max-w-[78vw]"
         />
       </div>
     </section>

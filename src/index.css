@@ -213,42 +213,60 @@ summary,
   }
 }
 
-/* Closing 50/50 split stage variables */
+/* Closing 50/50 split stage variables — commanding edge-to-edge fit even on 360px mobile screens */
 .closing-split-vars {
-  --split-wordmark: clamp(2.45rem, 11.2vw, 9.8rem);
+  --split-wordmark: clamp(2.15rem, 11.3vw, 9.8rem);
 }
 
-/* Scroll-driven vertical curtain draw: CanvaMainHero (#top) lifts UP like a curtain to reveal OpeningMosaicHero (#mosaic) */
+/* Scroll-driven vertical curtain draw:
+   - Mobile/Tablet (<1024px): clean stacked flex flow (Hero first at y=0, About cleanly below — zero overflow overlap)
+   - Desktop (>=1024px): sticky curtain stage where Hero lifts UP to reveal locked About (WHO AM I?) underneath */
 .hero-curtain-stage {
   position: relative;
-}
-
-.curtain-reveal-pin {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: 100svh;
-  overflow: hidden;
-  background-color: #ffffff;
-}
-
-@media (min-width: 1024px) {
-  .curtain-reveal-pin {
-    height: 100svh;
-  }
+  display: flex;
+  flex-direction: column;
 }
 
 .curtain-front {
   position: relative;
   z-index: 20;
-  margin-top: -100svh;
+  order: 1;
   height: 100svh;
-  min-height: 560px;
+  min-height: 540px;
   background-color: #ffffff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+.curtain-reveal-pin {
+  position: relative;
+  z-index: 10;
+  order: 3;
+  background-color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .hero-curtain-stage {
+    display: block;
+  }
+
+  .curtain-reveal-pin {
+    position: sticky;
+    top: 0;
+    order: initial;
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  .curtain-front {
+    order: initial;
+    margin-top: -100svh;
+    height: 100svh;
+    min-height: 560px;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .hero-curtain-stage {
       timeline-scope: --hero-curtain;
@@ -345,9 +363,36 @@ summary,
     transform: translate3d(0, 56px, 0) scale(0.92);
   }
 
-  /* 6. Split Horizon Lock (50/50 Closing Wordmark) */
+  /* 6. Split Horizon Lock (50/50 Closing Wordmark — pure center scale, zero Y shift so top half never clips out) */
   [data-reveal="split-horizon"] {
-    transform: scale(0.9) translate3d(0, 18px, 0);
+    transform: scale(0.92);
+    transform-origin: center center;
+  }
+
+  /* Snappier, thumb-responsive distances on narrow mobile viewports */
+  @media (max-width: 639px) {
+    [data-reveal] {
+      transition:
+        opacity 580ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        clip-path 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    }
+
+    [data-reveal="slide-left"] {
+      transform: translate3d(-44px, 0, 0);
+    }
+
+    [data-reveal="slide-right"] {
+      transform: translate3d(44px, 0, 0);
+    }
+
+    [data-reveal="zoom-in"] {
+      transform: translate3d(0, 24px, 0) scale(0.9);
+    }
+
+    [data-reveal="rise-bloom"] {
+      transform: translate3d(0, 32px, 0) scale(0.95);
+    }
   }
 
   [data-reveal][data-revealed="true"] {

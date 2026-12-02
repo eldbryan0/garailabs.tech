@@ -87,7 +87,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
       ref={ref}
       id="contact"
       aria-label="Contact and closing"
-      className="closing-split-vars relative grid h-[100svh] min-h-[540px] scroll-mt-0 grid-rows-2 overflow-hidden"
+      className="closing-split-vars relative grid h-[78svh] min-h-[580px] scroll-mt-0 grid-rows-2 overflow-hidden sm:h-[100svh] sm:min-h-[540px]"
     >
       {/* True 50/50 Vertical Split Background + Centered Inverted Wordmark */}
       <div
@@ -99,9 +99,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
           className="font-display absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-extrabold uppercase leading-[0.88] tracking-[-0.02em] text-[#0f0f0e]"
           style={{ fontSize: 'var(--split-wordmark)' }}
         >
-          <span data-reveal="split-horizon" className="inline-block">
-            {PROFILE.fullName}
-          </span>
+          {PROFILE.fullName}
         </p>
       </div>
 
@@ -114,9 +112,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
           className="font-display absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-extrabold uppercase leading-[0.88] tracking-[-0.02em] text-white"
           style={{ fontSize: 'var(--split-wordmark)' }}
         >
-          <span data-reveal="split-horizon" className="inline-block">
-            {PROFILE.fullName}
-          </span>
+          {PROFILE.fullName}
         </p>
       </div>
 
@@ -126,7 +122,7 @@ export const ClosingSection = forwardRef<HTMLElement, object>(function ClosingSe
       </div>
 
       {/* Bottom 50% — Pure Black Half with Interactive Light Trace + Rise Choreography */}
-      <div className="relative z-10 flex flex-col justify-end overflow-hidden px-5 pt-16 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-20 sm:pb-8 lg:px-14">
+      <div className="relative z-10 flex flex-col justify-end overflow-hidden px-5 pt-12 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-20 sm:pb-8 lg:px-14">
         <PointerTraceField tone="dark" />
         <div
           data-reveal="rise-bloom"

@@ -157,8 +157,8 @@ export function ProjectDetailPage({
       }
 
       const startWidth =
-        vw < 640 ? Math.min(vw * 0.72, 290) : Math.min(vw * 0.34, 430, endWidth * 0.45);
-      const scrollRunway = vw < 640 ? 440 : 680;
+        vw < 640 ? Math.min(vw * 0.64, 240) : Math.min(vw * 0.34, 430, endWidth * 0.45);
+      const scrollRunway = vw < 640 ? 340 : 680;
       const rawProgress = Math.min(Math.max(window.scrollY / scrollRunway, 0), 1);
       // Smooth blend of linear response (continuous under the thumb) + subtle ease-out settle
       const easeOut = 1 - Math.pow(1 - rawProgress, 2.1);

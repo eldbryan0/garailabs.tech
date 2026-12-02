@@ -25,6 +25,7 @@ export function App() {
 
   const curtainFrontRef = useRef<HTMLDivElement>(null);
   const revealContentRef = useRef<HTMLDivElement>(null);
+  const aboutMobileRef = useRef<HTMLDivElement>(null);
 
   const mainHeroRef = useRef<HTMLElement>(null);
   const openingRef = useRef<HTMLElement>(null);
@@ -95,7 +96,8 @@ export function App() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const id = entry.target.id as SectionId;
+            const el = entry.target as HTMLElement;
+            const id = (el.dataset.section || el.id) as SectionId;
             if (id === 'projects' || id === 'about' || id === 'work' || id === 'contact') {
               setActiveSection(id);
             }
@@ -107,6 +109,7 @@ export function App() {
 
     const sections = [
       aboutRef.current,
+      aboutMobileRef.current,
       projectsRef.current,
       workRef.current,
       contactRef.current,
@@ -132,7 +135,7 @@ export function App() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (supportsScrollTimeline || prefersReducedMotion) return;
+    if (supportsScrollTimeline || prefersReducedMotion || window.innerWidth < 1024) return;
 
     const front = curtainFrontRef.current;
     const revealContent = revealContentRef.current;
@@ -181,9 +184,9 @@ export function App() {
       <TopBar visible={showTopBar} activeSection={activeSection} />
 
       <main>
-        {/* 1 & 2: Scroll Curtain Stage — Main Hero (#top) lifts UP to reveal About (WHO AM I?) directly underneath */}
+        {/* 1 & 2: Mobile stacked flow / Desktop sticky curtain stage (Hero lifts UP to reveal locked About) */}
         <div className="hero-curtain-stage bg-white">
-          <div className="curtain-reveal-pin">
+          <div ref={aboutMobileRef} data-section="about" className="curtain-reveal-pin">
             <div ref={revealContentRef} className="curtain-reveal-content h-full w-full bg-white">
               <AboutSection />
             </div>
@@ -193,12 +196,12 @@ export function App() {
             <CanvaMainHero ref={mainHeroRef} />
           </div>
 
-          {/* 165svh track = 100svh curtain draw + 65svh locked reading dwell plateau on WHO AM I? */}
+          {/* Mobile: zero-height anchor directly above About (order-2); Desktop: 165svh curtain + dwell track */}
           <div
             id="about"
             ref={aboutRef}
             aria-hidden="true"
-            className="pointer-events-none h-[165svh]"
+            className="pointer-events-none order-2 h-0 lg:order-none lg:h-[165svh]"
           />
         </div>
 

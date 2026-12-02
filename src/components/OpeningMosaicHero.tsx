@@ -145,7 +145,7 @@ export const OpeningMosaicHero = forwardRef<HTMLElement, object>(function Openin
       ref={ref}
       id="mosaic"
       aria-label="Ewoke Lenny Bryan — Gar AI Labs studio mosaic"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-white text-[#0f0f0e] lg:h-[100svh] lg:min-h-[520px] lg:max-h-[920px]"
+      className="relative flex flex-col justify-start overflow-hidden bg-white text-[#0f0f0e] lg:h-[100svh] lg:min-h-[520px] lg:max-h-[920px] lg:justify-between"
     >
       <PointerTraceField />
 
