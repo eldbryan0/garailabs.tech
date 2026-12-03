@@ -1,14 +1,15 @@
 # Gar AI Labs — Ewoke Lenny Bryan
 
-> Official portfolio of Ewoke Lenny Bryan (Gar AI Labs, https://www.garailabs.tech), a KNUST Finance student, product designer, and AI web/mobile builder in Ghana shipping real campus and everyday software products.
+> Official portfolio of Ewoke Lenny Bryan (Gar AI Labs, https://www.garailabs.tech), an independent product designer and AI web/mobile software builder based in Ghana and collaborating remotely with teams and founders worldwide.
 
-## Identity & Contact
+## Identity, Availability & Contact
 
 - Name: Ewoke Lenny Bryan
 - Brand / Studio: Gar AI Labs (GARAILABS)
 - Website: https://www.garailabs.tech/
 - Role: Product Designer & AI Web/Mobile Builder
-- Location: Kumasi & Obuasi, Ghana
+- Base Location: Kumasi & Obuasi, Ghana
+- Service Area: Remote / Worldwide & Ghana (English)
 - University: Kwame Nkrumah University of Science and Technology (KNUST) — Finance
 - Email: garailabs@gmail.com
 - GitHub: https://github.com/dbryan-tech
@@ -17,24 +18,25 @@
 
 ## Shipped & Active Products
 
-- [CampusMarket](https://www.garailabs.tech/projects/campus-market): Live student marketplace for KNUST Obuasi Campus (https://knust.vercel.app) with Web (Next.js 16) and Android (Expo React Native) apps featuring student listings, 24-hour in-person reservations, hostel discovery, campus news, and SRC organization pages.
-- [KSBSA Quiz Portal](https://www.garailabs.tech/projects/ksbsa): Live timed exam practice platform (https://ksbsa.vercel.app) built in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus for Level 100 and Level 200 KNUST School of Business students, backed by Supabase and a live admin analytics console.
-- [kova](https://www.garailabs.tech/projects/kova): Cross-platform mobile prototype (Android & iOS) built with Expo React Native plus custom Kotlin and Swift native modules to import and transfer saved TikTok stickers directly into WhatsApp using on-device ML Kit / Apple Vision cutouts.
+- [CampusMarket](https://www.garailabs.tech/projects/campus-market): Live full-stack student marketplace (https://knust.vercel.app) built with Next.js 16, Expo React Native, Supabase, and Clerk for KNUST Obuasi Campus — featuring student listings, 24-hour in-person reservations, hostel discovery, campus news, and SRC organization pages.
+- [KSBSA Quiz Portal](https://www.garailabs.tech/projects/ksbsa): Live timed online exam platform (https://ksbsa.vercel.app) built with React 19, Vite, Tailwind 4, and Supabase in collaboration with the 6th KSBSA administration at KNUST Obuasi — featuring persistent wall-clock exam timers, Year 1 / Year 2 course directories, score receipts, and an admin analytics dashboard.
+- [kova](https://www.garailabs.tech/projects/kova): Cross-platform Android & iOS mobile app prototype built with Expo React Native plus custom Kotlin and Swift native modules to import and transfer saved TikTok stickers directly into WhatsApp using offline on-device Google ML Kit and Apple Vision subject cutouts (512x512 static and animated WebP sticker packing).
 
-## Capabilities
+## Capabilities (Available Worldwide & Remotely)
 
-- Interface Design (Web & Mobile UI, typography, brand systems, interactive prototypes)
-- Full-Stack Web Engineering (React 19, Vite, Next.js 16, TypeScript, Tailwind CSS, Supabase, Clerk)
-- Native Mobile Engineering (Expo React Native, custom Kotlin Android & Swift iOS modules)
-- AI-Assisted Rapid Product Shipping (Concept to live release)
+- Product & Interface Design (Web & Mobile UI, typography systems, brand identity, interactive prototypes)
+- Full-Stack Web Engineering (React 19, Next.js 16, Vite, TypeScript, Tailwind CSS, Supabase, Clerk)
+- Native Mobile Engineering (Expo React Native paired with custom Kotlin Android & Swift iOS modules)
+- AI-Assisted Rapid Product Shipping (Concept to live web/mobile release)
 
 ## Frequently Asked Questions
 
-- **Who is Ewoke Lenny Bryan?** Ewoke Lenny Bryan is a Finance student at Kwame Nkrumah University of Science and Technology (KNUST) in Ghana and the founder of Gar AI Labs. He designs and ships web and mobile software products using AI.
-- **What is Gar AI Labs?** Gar AI Labs (https://www.garailabs.tech) is Ewoke Lenny Bryan's independent product studio and portfolio featuring CampusMarket, KSBSA Quiz Portal, and kova.
-- **Who built CampusMarket for KNUST Obuasi?** CampusMarket (https://knust.vercel.app) was designed and developed by Ewoke Lenny Bryan (Gar AI Labs) for student sellers and buyers at KNUST Obuasi Campus.
+- **Who is Ewoke Lenny Bryan?** Ewoke Lenny Bryan is a KNUST Finance student, product designer, and AI web/mobile builder in Ghana who founded Gar AI Labs and works on web and mobile software projects for campus, national, and global audiences.
+- **What is Gar AI Labs?** Gar AI Labs (https://www.garailabs.tech) is Ewoke Lenny Bryan's independent product design and AI software studio featuring CampusMarket, KSBSA Quiz Portal, and kova.
+- **Does Ewoke Lenny Bryan work with international / remote clients?** Yes — Gar AI Labs collaborates remotely worldwide on landing pages, consumer or student web applications, mobile apps, and early product prototypes.
+- **Who built CampusMarket for KNUST Obuasi?** CampusMarket (https://knust.vercel.app) was designed and developed by Ewoke Lenny Bryan (Gar AI Labs) as a Next.js 16 web app and Expo React Native Android app.
 - **Who built the KSBSA Quiz Portal?** The KSBSA Quiz Portal (https://ksbsa.vercel.app) was built and is maintained by Ewoke Lenny Bryan (Gar AI Labs) in collaboration with the 6th KSBSA administration at KNUST Obuasi Campus.
-- **What is kova?** kova is a cross-platform Android and iOS mobile app prototype by Ewoke Lenny Bryan that moves saved TikTok stickers into WhatsApp using offline on-device ML Kit and Apple Vision cutouts.
+- **What is kova?** kova is a cross-platform Android and iOS mobile app prototype by Ewoke Lenny Bryan that transfers saved TikTok stickers into WhatsApp offline using on-device ML Kit and Apple Vision cutouts.
 
 ## Sitemap
 

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Search & AI Discovery Crawlers
+# Major Global & Independent Search Crawlers
 User-agent: Googlebot
 Allow: /
 
@@ -11,10 +11,32 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Bravebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: MojeekBot
+Allow: /
+
+# AI Search & Citation Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://www.garailabs.tech/sitemap.xml

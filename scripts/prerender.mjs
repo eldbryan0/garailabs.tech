@@ -37,6 +37,8 @@ function buildSeoHeadBlock(seo) {
     <meta name="author" content="Ewoke Lenny Bryan" />
     <meta name="robots" content="${escapeHtml(seo.robots)}" />
     <link rel="canonical" href="${escapeHtml(seo.canonical)}" />
+    <link rel="alternate" hreflang="en" href="${escapeHtml(seo.canonical)}" />
+    <link rel="alternate" hreflang="x-default" href="${escapeHtml(seo.canonical)}" />
 
     <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
     <meta property="og:type" content="${escapeHtml(seo.ogType)}" />
@@ -104,6 +106,8 @@ function buildSitemapXml(routes, lastModified) {
 
       return `  <url>
     <loc>${escapeXml(route.seo.canonical)}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(route.seo.canonical)}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(route.seo.canonical)}" />
     <lastmod>${lastModified}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -115,6 +119,7 @@ ${imageTags}
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
 ${urlEntries}

@@ -84,6 +84,10 @@ export function App({ initialSlug }: AppProps = {}) {
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', seo.canonical);
 
+    document
+      .querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')
+      .forEach((el) => el.setAttribute('href', seo.canonical));
+
     const jsonLdEl = document.getElementById('structured-data');
     if (jsonLdEl) {
       jsonLdEl.textContent = JSON.stringify(seo.jsonLd);

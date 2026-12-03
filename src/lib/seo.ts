@@ -36,7 +36,7 @@ const PROJECT_SEO_EXTRAS: Record<
     applicationCategory: 'ShoppingApplication',
     operatingSystem: 'Web, Android',
     keywords:
-      'CampusMarket, KNUST Obuasi marketplace, student marketplace Ghana, knust.vercel.app, KNUST hostel discovery, Ewoke Lenny Bryan, Gar AI Labs',
+      'CampusMarket, KNUST Obuasi marketplace, student marketplace app, Ghana campus e-commerce, Next.js 16 Expo React Native marketplace, knust.vercel.app, KNUST hostel discovery, Ewoke Lenny Bryan, Gar AI Labs',
     ogImageWidth: 1440,
     ogImageHeight: 810,
     featureList: [
@@ -50,7 +50,7 @@ const PROJECT_SEO_EXTRAS: Record<
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Web',
     keywords:
-      'KSBSA Quiz Portal, KNUST School of Business, KNUST Obuasi exam portal, ksbsa.vercel.app, timed student quizzes Ghana, Ewoke Lenny Bryan, Gar AI Labs',
+      'KSBSA Quiz Portal, timed online exam platform, React Supabase quiz engine, KNUST School of Business, KNUST Obuasi exam portal, ksbsa.vercel.app, student assessment platform Ghana, Ewoke Lenny Bryan, Gar AI Labs',
     ogImageWidth: 1440,
     ogImageHeight: 900,
     featureList: [
@@ -64,7 +64,7 @@ const PROJECT_SEO_EXTRAS: Record<
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Android, iOS',
     keywords:
-      'kova app, TikTok stickers to WhatsApp, sticker bridge app, Expo React Native Kotlin Swift, on-device ML Kit cutouts, Ewoke Lenny Bryan, Gar AI Labs',
+      'kova app, TikTok stickers to WhatsApp, transfer TikTok stickers to WhatsApp, cross-platform sticker bridge, Expo React Native Kotlin Swift native modules, offline ML Kit Apple Vision cutouts, Ewoke Lenny Bryan, Gar AI Labs',
     ogImageWidth: 1440,
     ogImageHeight: 960,
     featureList: [
@@ -79,6 +79,29 @@ const PROJECT_SEO_EXTRAS: Record<
 function toAbsoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
   return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+}
+
+function getOrganizationSchema(): Record<string, unknown> {
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    alternateName: ['GARAILABS', 'garailabs.tech'],
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    description:
+      'Independent product design and AI web/mobile software studio founded by Ewoke Lenny Bryan in Ghana, building fast web and mobile products for clients and users worldwide.',
+    founder: { '@id': `${SITE_URL}/#person` },
+    email: `mailto:${PROFILE.email}`,
+    areaServed: ['Worldwide', 'Ghana'],
+    knowsLanguage: 'en',
+    sameAs: PROFILE.socials.map((s) => s.href),
+  };
 }
 
 function getPersonSchema(): Record<string, unknown> {
@@ -97,6 +120,7 @@ function getPersonSchema(): Record<string, unknown> {
     },
     jobTitle: 'Product Designer & AI Web/Mobile Builder',
     description: PROFILE.headlineBio,
+    worksFor: { '@id': `${SITE_URL}/#organization` },
     affiliation: {
       '@type': 'CollegeOrUniversity',
       name: 'Kwame Nkrumah University of Science and Technology (KNUST)',
@@ -109,14 +133,18 @@ function getPersonSchema(): Record<string, unknown> {
       addressCountry: 'GH',
     },
     email: `mailto:${PROFILE.email}`,
+    knowsLanguage: 'en',
     knowsAbout: [
       'Product Design',
       'UI/UX Design',
       'AI-Assisted Software Development',
+      'Remote Web & Mobile Engineering',
       'React',
       'Next.js',
       'TypeScript',
       'Expo React Native',
+      'Kotlin',
+      'Swift',
       'Supabase',
       'Web Application Development',
       'Mobile Application Development',
@@ -135,8 +163,8 @@ function getWebsiteSchema(): Record<string, unknown> {
     alternateName: ['GARAILABS', 'Ewoke Lenny Bryan', 'garailabs.tech'],
     inLanguage: 'en',
     description:
-      'Portfolio of Ewoke Lenny Bryan (Gar AI Labs) featuring CampusMarket, KSBSA Quiz Portal, and kova.',
-    publisher: { '@id': `${SITE_URL}/#person` },
+      'Portfolio of Ewoke Lenny Bryan (Gar AI Labs) featuring CampusMarket, KSBSA Quiz Portal, and kova — web and mobile products built with AI for users in Ghana and worldwide.',
+    publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }
 
@@ -205,7 +233,7 @@ export function getHomeSeoMeta(lastModified?: string): RouteSeoMeta {
     title,
     description,
     keywords:
-      'Ewoke Lenny Bryan, Gar AI Labs, garailabs.tech, CampusMarket, KSBSA Quiz Portal, kova, KNUST developer, Ghana product designer, web developer Ghana, mobile app builder, AI products',
+      'Ewoke Lenny Bryan, Gar AI Labs, garailabs.tech, AI product designer, remote web and mobile developer, Next.js TypeScript developer, Expo React Native Kotlin Swift developer, CampusMarket, KSBSA Quiz Portal, kova, KNUST developer, Ghana product designer, AI software builder',
     canonical,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ogType: 'website',
@@ -217,6 +245,7 @@ export function getHomeSeoMeta(lastModified?: string): RouteSeoMeta {
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        getOrganizationSchema(),
         getPersonSchema(),
         getWebsiteSchema(),
         profilePage,
@@ -299,6 +328,7 @@ export function getProjectSeoMeta(project: ProjectItem, lastModified?: string): 
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        getOrganizationSchema(),
         getPersonSchema(),
         getWebsiteSchema(),
         webPage,
