@@ -117,6 +117,12 @@ export function ProjectDetailPage({
   const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length] ?? PROJECTS[0];
   const editorial = PROJECT_EDITORIAL[project.slug] ?? PROJECT_EDITORIAL['campus-market'];
+  const fluidPalette =
+    project.slug === 'campus-market'
+      ? 'crimson'
+      : project.slug === 'ksbsa'
+        ? 'cobalt'
+        : 'amber';
 
   const hasWebScreens = project.desktopScreens.length > 0;
   const hasMobileScreens = project.mobileScreens.length > 0;
@@ -275,7 +281,7 @@ export function ProjectDetailPage({
           key={project.slug}
           className="relative overflow-hidden bg-white pt-[88px] pb-6 text-center sm:pt-[96px] sm:pb-10"
         >
-          <PointerTraceField />
+          <PointerTraceField palette={fluidPalette} />
 
           <div
             ref={heroHeaderRef}
@@ -353,7 +359,7 @@ export function ProjectDetailPage({
 
         {/* 2. Centered Two-Tone Editorial Statement (Scroll-Scrubbed Reversible Typewriter + Trace) */}
         <section className="relative overflow-hidden bg-white px-5 pt-14 pb-10 text-center sm:px-8 sm:pt-20 sm:pb-14">
-          <PointerTraceField />
+          <PointerTraceField palette={fluidPalette} />
           <ScrollTypewriterStatement
             key={project.slug}
             parts={editorial.statementParts}
@@ -363,7 +369,7 @@ export function ProjectDetailPage({
 
         {/* 3. Authentic Origin Story & Project Ledger (Left/Right Convergence + Trace) */}
         <section className="relative overflow-hidden border-t border-black/[0.08] bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
-          <PointerTraceField />
+          <PointerTraceField palette={fluidPalette} />
           <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
             <div data-reveal="slide-left" className="lg:col-span-5">
               <h2
@@ -418,7 +424,7 @@ export function ProjectDetailPage({
           id="project-screens"
           className="relative scroll-mt-[88px] overflow-hidden border-t border-black/[0.08] bg-white px-5 pt-12 pb-6 sm:px-8 sm:pt-16 lg:px-14"
         >
-          <PointerTraceField />
+          <PointerTraceField palette={fluidPalette} />
           <div className="relative z-10 mx-auto w-full max-w-[1360px]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <h2
@@ -590,7 +596,7 @@ export function ProjectDetailPage({
             aria-labelledby={`faq-heading-${project.slug}`}
             className="relative overflow-hidden border-t border-black/[0.08] bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-14"
           >
-            <PointerTraceField />
+            <PointerTraceField palette={fluidPalette} />
             <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5" data-reveal="mask-up">
                 <h2
@@ -622,7 +628,7 @@ export function ProjectDetailPage({
 
         {/* 5. Centered Next-Project Banner (Zoom-In Reveal + Trace) */}
         <section className="relative mt-12 overflow-hidden bg-white px-5 pb-16 sm:mt-16 sm:px-8 sm:pb-20 lg:px-14">
-          <PointerTraceField />
+          <PointerTraceField palette={fluidPalette} />
           <div
             data-reveal="zoom-in"
             className="relative z-10 mx-auto w-full max-w-[1360px] rounded-[28px] border border-black/[0.08] bg-white px-6 py-12 text-center sm:rounded-[34px] sm:px-12 sm:py-16"

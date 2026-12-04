@@ -1,22 +1,44 @@
 import { useEffect, useRef } from 'react';
-
-interface TrailPoint {
-  x: number;
-  y: number;
-  life: number;
-}
+import {
+  getSharedFluidEngine,
+  type FluidPalette,
+  type FluidTone,
+} from '../lib/fluidEngine';
 
 interface PointerTraceFieldProps {
-  tone?: 'light' | 'dark';
+  tone?: FluidTone;
+  palette?: FluidPalette;
   className?: string;
 }
 
-const GRID_STEP = 28;
-const TRACE_RADIUS = 156;
-const MAX_TRAIL = 18;
+interface FallbackPuff {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  life: number;
+  color: string;
+}
+
+const FALLBACK_COLORS: Record<FluidTone, Record<FluidPalette, string[]>> = {
+  light: {
+    studio: ['15,15,20', '20,71,199', '173,18,46', '209,115,10'],
+    crimson: ['173,18,46', '15,15,20', '217,36,61'],
+    cobalt: ['15,66,204', '15,15,20', '36,107,235'],
+    amber: ['217,128,8', '15,15,20', '235,87,20'],
+  },
+  dark: {
+    studio: ['64,140,255', '245,61,97', '255,184,46', '184,199,235'],
+    crimson: ['245,61,97', '210,210,224'],
+    cobalt: ['64,140,255', '194,219,255'],
+    amber: ['255,184,46', '242,107,41'],
+  },
+};
 
 export function PointerTraceField({
   tone = 'light',
+  palette = 'studio',
   className = '',
 }: PointerTraceFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -34,136 +56,124 @@ export function PointerTraceField({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const rgb = tone === 'dark' ? '255, 255, 255' : '15, 15, 14';
-    const dotPeakAlpha = tone === 'dark' ? 0.25 : 0.24;
-    const linePeakAlpha = tone === 'dark' ? 0.14 : 0.13;
+    const engine = getSharedFluidEngine();
 
     let width = 0;
     let height = 0;
-    let dpr = 1;
-    let rafId = 0;
-    const trail: TrailPoint[] = [];
 
     const resize = () => {
       const rect = parent.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Keep target canvas crisp while lightweight (capped at 960px wide for ultra-fast GPU blit)
+      const scale = Math.min(1, 960 / Math.max(1, rect.width));
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.max(1, Math.floor(width * scale));
+      canvas.height = Math.max(1, Math.floor(height * scale));
     };
 
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(parent);
 
-    const draw = () => {
-      rafId = 0;
-      ctx.clearRect(0, 0, width, height);
+    // Fallback curl-smoke puff state (only used if WebGL float FBOs are unsupported)
+    const puffs: FallbackPuff[] = [];
+    let fallbackRaf = 0;
+    let fallbackColorIdx = 0;
 
-      for (let i = trail.length - 1; i >= 0; i--) {
-        trail[i].life -= 0.028;
-        if (trail[i].life <= 0) {
-          trail.splice(i, 1);
+    const drawFallback = () => {
+      fallbackRaf = 0;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const p = puffs[i];
+        // Subtle organic curl drift
+        const swirl = Math.sin(p.life * 7 + i) * 0.45;
+        p.x += p.vx + swirl;
+        p.y += p.vy - Math.cos(p.life * 6 + i) * 0.35;
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.radius += 1.4;
+        p.life -= 0.022;
+        if (p.life <= 0) {
+          puffs.splice(i, 1);
+          continue;
         }
+        const alpha = p.life * p.life * (tone === 'dark' ? 0.34 : 0.24);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+        grad.addColorStop(0, `rgba(${p.color}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(${p.color}, ${(alpha * 0.42).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${p.color}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      if (trail.length === 0) return;
-
-      let minX = width;
-      let maxX = 0;
-      let minY = height;
-      let maxY = 0;
-      for (const pt of trail) {
-        if (pt.x - TRACE_RADIUS < minX) minX = pt.x - TRACE_RADIUS;
-        if (pt.x + TRACE_RADIUS > maxX) maxX = pt.x + TRACE_RADIUS;
-        if (pt.y - TRACE_RADIUS < minY) minY = pt.y - TRACE_RADIUS;
-        if (pt.y + TRACE_RADIUS > maxY) maxY = pt.y + TRACE_RADIUS;
+      if (puffs.length > 0) {
+        fallbackRaf = window.requestAnimationFrame(drawFallback);
       }
-
-      const startCol = Math.max(0, Math.floor(minX / GRID_STEP));
-      const endCol = Math.min(Math.ceil(width / GRID_STEP), Math.ceil(maxX / GRID_STEP));
-      const startRow = Math.max(0, Math.floor(minY / GRID_STEP));
-      const endRow = Math.min(Math.ceil(height / GRID_STEP), Math.ceil(maxY / GRID_STEP));
-
-      for (let row = startRow; row <= endRow; row++) {
-        const gy = row * GRID_STEP;
-        for (let col = startCol; col <= endCol; col++) {
-          const gx = col * GRID_STEP;
-          let peak = 0;
-
-          for (let i = 0; i < trail.length; i++) {
-            const pt = trail[i];
-            const dx = gx - pt.x;
-            const dy = gy - pt.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < TRACE_RADIUS * TRACE_RADIUS) {
-              const falloff = 1 - Math.sqrt(distSq) / TRACE_RADIUS;
-              const strength = falloff * falloff * pt.life;
-              if (strength > peak) peak = strength;
-            }
-          }
-
-          if (peak > 0.018) {
-            const radius = 1.15 + peak * 1.65;
-            ctx.fillStyle = `rgba(${rgb}, ${(peak * dotPeakAlpha).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(gx, gy, radius, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-
-      if (trail.length > 1) {
-        for (let i = 1; i < trail.length; i++) {
-          const prev = trail[i - 1];
-          const curr = trail[i];
-          const alpha = Math.min(prev.life, curr.life) * linePeakAlpha;
-          if (alpha > 0.008) {
-            ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(prev.x, prev.y);
-            ctx.lineTo(curr.x, curr.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      rafId = window.requestAnimationFrame(draw);
     };
 
-    // Listen on window passively so pointer traces seamlessly even across non-interactive layers,
-    // while immediately short-circuiting at 0% CPU for every section outside the cursor rect.
+    let prevNormX: number | null = null;
+    let prevNormY: number | null = null;
+
     const onPointerMove = (event: PointerEvent) => {
       const rect = parent.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      if (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-      ) {
+
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      if (!inside) {
+        prevNormX = null;
+        prevNormY = null;
         return;
       }
 
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-
-      const last = trail[trail.length - 1];
-      if (last) {
-        const dist = Math.hypot(x - last.x, y - last.y);
-        if (dist < 5) return;
+      // Guard against overlapping stacked sections (e.g. Hero curtain over sticky About):
+      // only the topmost visible section under the cursor owns the shared fluid engine.
+      const hitEl = document.elementFromPoint(event.clientX, event.clientY);
+      if (hitEl && !parent.contains(hitEl)) {
+        prevNormX = null;
+        prevNormY = null;
+        return;
       }
 
-      trail.push({ x, y, life: 1 });
-      if (trail.length > MAX_TRAIL) {
-        trail.shift();
-      }
+      const normX = (event.clientX - rect.left) / rect.width;
+      const normY = (event.clientY - rect.top) / rect.height;
 
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(draw);
+      const dx = prevNormX === null ? 0.002 : normX - prevNormX;
+      const dy = prevNormY === null ? 0.002 : normY - prevNormY;
+      prevNormX = normX;
+      prevNormY = normY;
+
+      // Ignore micro-jitter < 0.0015
+      if (Math.hypot(dx, dy) < 0.0015) return;
+
+      if (engine) {
+        const aspect = rect.width / Math.max(1, rect.height);
+        engine.splat({ canvas, ctx, tone, palette }, normX, normY, dx, dy, aspect);
+      } else {
+        const colors = FALLBACK_COLORS[tone][palette];
+        const color = colors[Math.floor((fallbackColorIdx++ * 0.14) % colors.length)];
+        puffs.push({
+          x: normX * canvas.width,
+          y: normY * canvas.height,
+          vx: dx * canvas.width * 0.28,
+          vy: dy * canvas.height * 0.28,
+          radius: Math.max(24, canvas.width * 0.028),
+          life: 1,
+          color,
+        });
+        if (puffs.length > 36) puffs.shift();
+        if (!fallbackRaf) {
+          fallbackRaf = window.requestAnimationFrame(drawFallback);
+        }
       }
     };
 
@@ -171,9 +181,10 @@ export function PointerTraceField({
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (fallbackRaf) window.cancelAnimationFrame(fallbackRaf);
+      if (engine) engine.detachTarget(canvas);
     };
-  }, [tone]);
+  }, [tone, palette]);
 
   return (
     <canvas
